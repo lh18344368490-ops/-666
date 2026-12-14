@@ -1,0 +1,392 @@
+# CAH-AILS-G0-B-RTA-5B-2-NETWORK-SOURCE-INVESTIGATION-REPORT-001
+
+**调查类型：只读的网络连接来源静态调查**
+**项目：`D:\AI-Development\Projects\CaptainAIHub`**
+**基线 HEAD：`b0592d37622583c6d9ba69e7a2b473d2aab30dd1`**
+**最终结论：针对上述四个实际 TCP 443 事件，无法确定来源（`INCONCLUSIVE`）；本次只读检查未在源码中发现启动时主动发起公网连接的路径（`NOT_FOUND`）。**
+
+---
+
+## 1. 调查范围
+
+### 1.1 已知运行时证据
+
+本轮只把以下 RTA-5B-2 运行时事件作为已知证据使用，未重新启动应用、未进行网络探测：
+
+| 事件 | 已知内容 |
+|---|---|
+| T1 | `captain-ai-hub.exe` PID 26348 → `20.184.175.0:443` |
+| T2 | `msedgewebview2.exe` PID 27000 → `20.184.175.0:443` |
+| T3 | `msedgewebview2.exe` PID 27000 → `40.99.34.2:443`（两个连接） |
+| T4 | `msedgewebview2.exe` NetworkService PID 20684 → `150.171.27.11:443` |
+
+测试 EXE 使用 `runtime-test-no-services` feature。现有证据中没有 DNS、SNI、socket 创建调用栈或 HTTP 请求日志。**本报告没有根据 IP 地址推断服务商、域名或业务用途。**
+
+### 1.2 调查方法与权限遵守
+
+- 只执行了源码、构建配置和构建产物的读取、全文检索与 Git 只读查询。
+- 未修改源码、配置、数据库、注册表、防火墙、代理或网络设置。
+- 未执行 Git reset/clean/checkout/stash/commit/add 等写操作。
+- 未启动或关闭 Captain AI Hub、Ollama、ComfyUI 或 Python。
+- 未执行测试、未重新构建、未安装依赖、未主动访问公网、未进行 DNS 查询或 IP 探测。
+- 未生成用于测试的临时文件，也未运行可能生成临时文件的测试工具。
+- 报告未写入项目目录，仅以文本提交。
+
+---
+
+## 2. 实际检查的文件列表
+
+### 2.1 Rust 主进程代码
+
+以下文件已逐行或按片段复核，并参与全树网络模式检索：
+
+- `src-tauri/src/lib.rs`（尤其 31、47-59、103-170、207-360、500-590、593-788 行）
+- `src-tauri/src/main.rs`
+- `src-tauri/src/boot.rs`
+- `src-tauri/src/comfy.rs`
+- `src-tauri/src/desk.rs`
+- `src-tauri/src/filetools.rs`
+- `src-tauri/src/kb.rs`
+- `src-tauri/src/search.rs`
+- `src-tauri/src/reverse.rs`
+- `src-tauri/src/characters.rs`
+- `src-tauri/src/services.rs`
+- `src-tauri/src/scheduler.rs`
+- `src-tauri/src/progress.rs`
+- `src-tauri/src/system.rs`
+- `src-tauri/src/train.rs`
+- `src-tauri/src/upscale.rs`
+
+以下文件通过 `reqwest|ureq|hyper|tungstenite|TcpStream|UdpSocket|std::net|https?://|Command::new` 等模式进行全树检索，未发现未被上层处理的 HTTP/TCP 网络调用：
+
+- `src-tauri/src/adapters.rs`
+- `src-tauri/src/beauty_favorites.rs`
+- `src-tauri/src/beauty_history.rs`
+- `src-tauri/src/beauty_templates.rs`
+- `src-tauri/src/config_store.rs`
+- `src-tauri/src/conversations.rs`
+- `src-tauri/src/db.rs`
+- `src-tauri/src/reports.rs`
+
+### 2.2 Rust 配置与构建文件
+
+- `src-tauri/Cargo.toml`
+- `src-tauri/Cargo.lock`（检索 Tauri、Wry、WebView2、reqwest、tungstenite、tauri-plugin 依赖）
+- `src-tauri/tauri.conf.json`
+- `src-tauri/capabilities/default.json`
+- `src-tauri/build.rs`（仅 `tauri_build::build()`）
+- `rta-5b-2-min-runtime-r3/tauri-override.json`
+- `rta-5b-2-min-runtime-r3/evidence/vite-build.log`
+- `rta-5b-2-min-runtime-r3/dist-test/index.html`
+- `rta-5b-2-min-runtime-r3/dist-test/assets/index-bgqlz-ci.js`
+- `rta-5b-2-min-runtime-r3/target-frontend-fix-001/release/build/captain-ai-hub/08da6a5b19bd36fa/bin-captain-ai-hub.json`
+
+### 2.3 React 前端与通用配置
+
+重点阅读：
+
+- `package.json`
+- `vite.config.ts`
+- `index.html`
+- `src/main.tsx`
+- `src/App.tsx`
+- `src/api.ts`
+- `src/scheduler.ts`
+- `src/vision.ts`
+- `src/identify.ts`
+- `src/comfy.ts`
+- `src/pages/Chat.tsx`
+- `src/pages/Dispatch.tsx`
+- `src/pages/Desk.tsx`
+- `src/pages/Draw.tsx`
+- `src/pages/Settings.tsx`
+- `src/pages/Train.tsx`
+- `src/pages/Upscale.tsx`
+- `src/pages/Kb.tsx`
+- `src/pages/Beauty.tsx`
+- `src/pages/Reports.tsx`
+- `src/pages/Tasks.tsx`
+- `src/layout/AppShell.tsx`
+- `src/components/TaskStrip.tsx`
+- `src/components/AdapterPanel.tsx`
+- `src/adapters/registry.ts`
+- `src/scoring.ts`
+- `src/lib/uiPrefs.ts`
+- `src/lib/workspaces.ts`
+- `src/styles/*.css` 和 `src/styles.css`（检索 `@import`、`url()`、`https://`、`@font-face`、`cdn`）
+
+另外，对 `src/**/*.{ts,tsx,css,html}` 进行了统一的网络 API 与外部 URL 检索。
+
+---
+
+## 3. Rust 主进程网络调用清单
+
+**结论标记说明：**
+- **CONFIRMED**：源码直接证明。
+- **LIKELY**：有调用链支持，但没有运行时关联证据。
+- **NOT_FOUND**：检查范围内未找到。
+- **INCONCLUSIVE**：证据不足。
+
+| ID | 文件与行号 / 函数 | 目标地址 | 触发条件 | 启动时自动触发 | runtime-test 控制情况 | 与 T1–T4 的直接关系 |
+|---|---|---|---|---|---|---|
+| R1 | `lib.rs:31,47-59,103-130,157-170,207-260,281-360`；`http_client`、`ollama_status`、`ollama_models`、`ollama_chat`、`ollama_chat_stream` | `http://127.0.0.1:11434` | 应用启动时由 App effect 调用；（非测试构建）或用户对话时 | 仅在非测试模式运行；测试构建前端不触发 | **CONFIRMED**：前端 `RUNTIME_TEST_MODE` 拦截，Rust `http_client()` 在 test feature 下直接返回 `RUNTIME_TEST_DISABLED`；没有发现绕过该 helper 的 Ollama HTTP 路径 | **NOT_FOUND**：目标为 127.0.0.1，不是 T1–T4 的公网 443 |
+| R2 | `comfy.rs:11,134-158,188-214,229-299,575-581,880-903,1331-1337,1395-1423,1460-1467,1511-1518,1523-1565,1764-1780,1880-1882`；ComfyUI、status/models/generate/cancel/save/probe/queue 等 | `http://127.0.0.1:8188` | 绘图、放大、训练、Beauty、调度器等用户或 UI 行为 | 非测试模式下 Draw 刷新状态时可能相关；测试模式下前端入口不执行 | **CONFIRMED**：`client_with_timeout()` 在 test feature 下返回错误，`port_listening()` 返回 false，`comfy_status` 直接返回离线；`generate_direct`、`comfy_generate`、`comfy_generate_img2img`、`comfy_save`、`comfy_loras` 等另有显式 test 分支 | **NOT_FOUND**：所有显式目标为 127.0.0.1:8188 |
+| R3 | `upscale.rs:15,106-127,158-181,288-...`；`run`、`upscale_options`、`upscale_start`、`upscale_status`、`upscale_cancel` | 本地 8188 磁盘模型和 ComfyUI | 放大页启动时扫描本地目录；用户操作时调用 ComfyUI | `upscale_options` 自动执行，但只做本地目录扫描；不发起 HTTP | **CONFIRMED**：启动扫描无网络；Comfy HTTP 的 test 分支返回错误；前端 `Upscale.tsx:166-167,207-208` 有 test 守卫 | **NOT_FOUND** |
+| R4 | `desk.rs:12-13,103-160,191-232,297-360`；`desk_health`、`desk_windows`、`desk_shot`、`desk_locate`、`desk_preview`、`desk_after` | 本地 8199，部分功能调用本机 11434 | 远控页面操作用户触发 | 打开远控页时前端有测试守卫；命令本身也受 test feature 控制 | **CONFIRMED**：每个网络命令都有 `#[cfg(feature = "runtime-test-no-services")]` 分支直接返回错误 | **NOT_FOUND** |
+| R5 | `kb.rs:967-996,1054-1065,1116-1130,1154-1165`；`embed`、`resolve_digest`、`model_capabilities`、`kb_embed_models` | 本地 11434 `/api/embed`、`/api/tags`、`/api/show` | 知识库入库、索引、检索、设置读取 embedding 模型；启动恢复见 `kb.rs:299-465` | 测试模式下启动恢复不调用这些网络 helper；前端 KB 挂载调用 `kbList/kbBootStatus` 为本地 IPC | **CONFIRMED**：所有网络 helper 都有 test feature 直接返回；`kb_boot_status` 和 `run_startup_recovery` 的启动路径未发现 HTTP/TCP 调用 | **NOT_FOUND** |
+| R6 | `system.rs:8,31-59,93-105,135-209`；`ollama_ps`、`ollama_unload`、`system_stats`、`gpu_stats` | `/api/ps`、`/api/generate` 为本地 11434；`system_stats` 调用本机 `nvidia-smi` | Dispatch 页每 2.5 秒（实际渲染按 5 秒 effect）刷新；远控/对话可能调用 | 测试模式下 Dispatch 仍调用 `system_stats`，但它只读取系统内存并调用 `nvidia-smi`，**不是网络调用**；`ollamaPs` 被前端 test 分支跳过 | **CONFIRMED**：`ollama_ps`、`ollama_unload` 有 test 分支；`system_stats` 无 test 门控但没有网络 | **NOT_FOUND**：`system_stats` 不创建 TCP/HTTP |
+| R7 | `train.rs:15-20,50-67,121-...`（本地扫描）；`post_prompt` 2066-2088、`train_submit` 2400-2416、`train_progress` 2561-...、`cancel_pending` 1781-1795、`history_detail` 2495-... | 本地 8188 与本地 Python helper | 训练页自动读取历史/扫描目录；提交、打标、训练、取消、进度查询由用户触发 | 测试模式下自动读取为本地/受控；测试模式不启动 Python、不提交训练 | **CONFIRMED**：Python helper 在 test feature 下返回错误；提交/进度/取消/标签等多处显式 test 分支；`post_prompt`、`history_detail` 拒绝网络 | **NOT_FOUND** |
+| R8 | `filetools.rs:370-382,404-426`；`ft_agent_run` | 本地 11434 `/api/chat` | 用户文件工具智能体操作 | 否 | **CONFIRMED**：入口 test 分支直接返回错误 | **NOT_FOUND** |
+| R9 | `services.rs:20,29,931-942,1405-1434,3432-3478`；`port_open`、`comfy_activity`、`services_info`、`services_stop_comfy` | 本地 8188 / 127.0.0.1 端口探测 | 设置页刷新/停止服务或用户操作 | 测试模式下不会自动启动服务；端口探测返回 false | **CONFIRMED**：`port_open`、`comfy_activity`、`services_info`、`services_stop_comfy` 均有 test 分支 | **NOT_FOUND** |
+| R10 | `lib.rs:500-590`；`progress.rs:108-130`；`scheduler.rs:142-150,382-391,989-1046` | `progress::spawn` 本地 WS 8188；`sched.spawn` 本地调度；`boot::ensure_services` 本地服务启动/端口探测 | 应用启动时无条件调用 `progress::spawn()` 和 `sched.spawn()`；setup 中后台线程调用 `boot::ensure_services()` | 是，会进入函数 | **CONFIRMED**：`progress::spawn` 在 test 分支直接 return；`Scheduler::spawn` 在 test 分支直接 return；`boot::ensure_services` 在 test 分支返回 `skipped`；`boot_ports` 返回 `RuntimeTestDisabled` | **NOT_FOUND**：测试模式下这些后台任务不创建 WS/HTTP/TCP，且目标均为本地 |
+| R11 | `search.rs:51-58,299-323,325-355,393-488,490-560,582-...`；`web_search`、`searx_probe`、`fetch_page`；命令封装 `lib.rs:745-766` | Bing、360、用户配置的 SearXNG、任意 http/https 页面 | 用户联网搜索、SearXNG 自检、读取网页；无启动自动调用 | 否 | **未受 Rust feature 保护**；源码没有 test 分支。前端正常 Chat 发送入口有 test 守卫，但 Settings 的 SearXNG 自检按钮没有 test 禁用守卫（见 4.3） | **CONFIRMED** 存在公网调用代码；**NOT_FOUND / INCONCLUSIVE** 未发现与 T1–T4 的运行关联 |
+| R12 | `reverse.rs:104-...`及 `lib.rs:771-788`；SauceNAO、ascii2d、trace.moe | 第三方公网 HTTPS | 用户主动同意的以图搜图 | 否 | **未受 Rust feature 保护**；Chat 的普通发送入口有 test 守卫，但已存在消息上的“以图搜图”按钮没有 test 禁用守卫（见 4.3） | **CONFIRMED** 存在公网调用代码；对 T1–T4 **NOT_FOUND / INCONCLUSIVE** |
+| R13 | `characters.rs:121-160,163-229`；`official_lookup`、`anilist_search_characters` | `graphql.anilist.co`、Bing/360 搜索 | 图片识别流程中获取角色/作品资料 | 否 | **未受 Rust feature 保护**；调用链 `sendVision → identify` 受 `runtime-test-no-services` 前端守卫，正常 UI 发送被禁 | **CONFIRMED** 存在公网调用代码；对 T1–T4 **NOT_FOUND / INCONCLUSIVE** |
+| R14 | `lib.rs:791-793` `open_url`；`search.rs:865-...`；`adapters.rs`、`comfy.rs`、`train.rs` 的 `Command::new("explorer")` | 系统浏览器或文件资源管理器 | 用户点击外部链接或打开目录 | 否 | 无应用内网络；只是启动系统程序 | **NOT_FOUND**（不构成应用进程 TCP 143/443 连接证据） |
+| R15 | `Cargo.toml`、`Cargo.lock`、`tauri.conf.json`、`src-tauri/src/**` | — | — | — | 未发现 Tauri updater、telemetry、analytics、license/version check、crash report 上传或 tauri-plugin 业务代码 | **NOT_FOUND**。注意：Cargo.lock 存在 Tauri/Wry/WebView2 传递依赖，无法据此排除运行时组件内部行为 |
+
+### 3.1 主进程为什么也可能出现公网 443
+
+在检查范围内：
+
+- Rust 应用代码中的 `reqwest` 请求地址均已明确为：
+  - `127.0.0.1:11434`（Ollama）；
+  - `127.0.0.1:8188`（ComfyUI）；
+  - `127.0.0.1:8199`（Desk）；
+  - 或搜索/反向检索/AniList 这类**用户触发**的公网地址。
+- 启动流程中的 `progress::spawn`、`Scheduler::spawn`、`boot::ensure_services` 在 test feature 下都被直接截断；KB 启动恢复为本地文件/锁/状态恢复，未发现 embedding/HTTP 调用。
+- `http_client()` 在 test feature 下直接返回 `RUNTIME_TEST_DISABLED`；ComfyUI 客户端、Desk 客户端同样被测试分支截断。
+- 未发现 updater、telemetry、analytics、license/version check 或 crash 上传的应用代码。
+
+因此，**源码中没有找到能解释 `captain-ai-hub.exe` PID 26348 到 `20.184.175.0:443` 的启动期 Rust 业务调用路径**。  
+但“没有找到”不等于“已排除”：Tauri/Wry/WebView2 宿主集成以及运行时组件不在上述业务源码逻辑中，且没有 SNI、DNS 或 socket 创建调用栈，无法仅凭主进程拥有 TCP socket 就认定其来源。该项结论为 **INCONCLUSIVE（无法确定来源）**。
+
+---
+
+## 4. React 前端网络调用清单
+
+### 4.1 直接使用浏览器网络 API 的位置
+
+| 位置 | 调用 | 目标 | 触发 | 测试模式 | 结论 |
+|---|---|---|---|---|---|
+| `src/scheduler.ts:241-253` | `fetch()` → `/api/show` | 本地 `http://127.0.0.1:11434`，可通过 `baseUrl` 参数覆盖，但默认值为本地地址 | 模型调度/发送消息时的 `profileFor()` 调用；不在 App 启动 effect 中 | `src/scheduler.ts:244` 判断 `!RUNTIME_TEST_MODE`，测试模式禁用网络分支 | **CONFIRMED** 有 test 守卫；目标默认本地；不是公网 443 |
+| `src/pages/Draw.tsx:255-264` | `new WebSocket()` | 本地 `ws://127.0.0.1:8188` | 开始绘图后 `watchProgress()` 调用 | `Draw.tsx:256-258` 判断 `RUNTIME_TEST_MODE` 并返回 | **CONFIRMED** 有 test 守卫；目标本地；不是公网 443 |
+| `src/api.ts:1-307` | `invoke()` | Tauri IPC；不是 HTTP 客户端 | 各种命令调用 | 由各页面/Rust 命令独立控制 | **CONFIRMED**；`invoke` 本身不访问网络 |
+
+**结论：** 在全部 `src/**/*.{ts,tsx}` 范围内未发现 `fetch`、`XMLHttpRequest`、`WebSocket`、`EventSource`、`axios` 的其他网络调用点。此次检查没有发现第三方网络库的自动初始化调用。
+
+### 4.2 自动初始化的重点链
+
+| 入口 | 自动执行 | 是否网络 | 测试模式处理 | 证据与结论 |
+|---|---|---|---|---|
+| `src/App.tsx:256-272` | `refreshStatus()`、`refreshModels()`、15 秒定时器 | 非测试模式调用本地 Ollama (`http_client` 目标 11434) | `App.tsx:257` 直接 return；`refreshStatus`/`refreshModels` 自身也有 `RUNTIME_TEST_MODE` 分支 | **CONFIRMED**；测试模式下启动不发起 Ollama 网络调用 |
+| `src/App.tsx:282-289` | `convList()`、`setSearxBase()` | 本地文件/IPC；`setSearxBase` 只是内存设置 | 无测试门控，但无网络 | **CONFIRMED** 本地 |
+| `src/App.tsx:430-494` | 挂载 Chat/Draw/Upscale/Beauty/Train/Reports/Tasks/Kb/Desk/Settings 等页面；隐藏页面仍会执行挂载 effect | 见各页面 | 各页面分别有守卫或本地逻辑 | **CONFIRMED** 挂载模型 |
+| `src/layout/AppShell.tsx:65-88` | 每 15 秒调用 `bootPorts()` | 本地端口探测请求 | `RUNTIME_TEST_MODE` 下直接 return；Rust `boot_ports` 在 test feature 下返回 `RuntimeTestDisabled` | **CONFIRMED** |
+| `src/pages/Dispatch.tsx:35-60` | 每 5 秒调用 `ollamaPs()` 与 `systemStats()` | `ollamaPs` 本地 11434；`systemStats` 本机系统信息 + `nvidia-smi` | `ollamaPs` 被 `RUNTIME_TEST_MODE` 跳过；`systemStats` 仍执行，但无网络 | **CONFIRMED** `system_stats` 非网络；测试模式没有公网请求 |
+| `src/pages/Settings.tsx:73-87,121-141` | `refreshSvc()`、`loadEmbedModels()` | 本地服务状态/本地 Ollama 模型能力 | 两个函数在 `RUNTIME_TEST_MODE` 下直接返回；Rust 对应命令也有 test 分支 | **CONFIRMED** |
+| `src/pages/Kb.tsx:67-69,169-171` | `kbList()`、`kbBootStatus()` | 本地知识库 IPC | 无网络；启动恢复未发现 HTTP 调用 | **CONFIRMED** 本地 |
+| `src/pages/Train.tsx:217-233,342-348` | `loadJobs()`、`loadPrev()`、按本地保存路径 `doScan()` | 测试模式下仅本地/受控；网络相关命令受 Rust 门控 | `trainList`/`trainPrev` 有 Rust test 分支；`train_scan` 本地 | **CONFIRMED** 无公网启动请求 |
+| `src/pages/Draw.tsx:354-368,399-406` | `comfyLoras()`、`refreshStatus()`、`loadHistory()` | 本地 8188 与本地文件 | `comfyLoras` effect 与 `refreshStatus` 均有 `RUNTIME_TEST_MODE` 守卫 | **CONFIRMED** |
+| `src/pages/Upscale.tsx:50-64` | `upscaleOptions()` | 扫描本地磁盘模型目录 | 无网络；Rust `upscale_options` 只做 `read_dir/scan_dir` | **CONFIRMED** 非网络 |
+| `src/pages/Chat.tsx:250-278`（拖放监听）等 | 文件拖放、本地历史加载 | 本地 IPC | 无网络 | **CONFIRMED** |
+| `src/components/TaskStrip.tsx:21-32` | `taskStats/taskCurrent/taskBlocked` 每 2.5 秒 | 本地 SQLite/IPC | 无网络 | **CONFIRMED** |
+| `src/pages/Reports.tsx:32-34`、`src/pages/Tasks.tsx:28-30` | 读取报告/任务记录 | 本地 IPC | 无网络 | **CONFIRMED** |
+| `src/lib/uiPrefs.ts:65-...`、`src/lib/workspaces.ts:57-...` | 偏好/工作区持久化 | `localStorage` | 无网络 | **CONFIRMED** |
+| `src/pages/Beauty.tsx`、`src/beauty/config/useBeautyConfig.ts`、Beauty 组件 effects | 配置/历史加载等 | 本地 IPC；生成动作才可能触发 ComfyUI | 生成服务有 `RUNTIME_TEST_MODE` 拒绝（`beautyGenerationService.ts:41-42`），Rust Comfy 也有 feature 门控 | **CONFIRMED** 启动自动路径无公网 |
+
+### 4.3 前端公网入口与测试模式缺口
+
+正常测试模式的对话发送入口：
+
+- `src/pages/Chat.tsx:317-321`：`sendVision()` 在 `RUNTIME_TEST_MODE` 下直接返回。
+- `src/pages/Chat.tsx:502-506`：`send()` 在 `RUNTIME_TEST_MODE` 下直接返回。
+- `src/pages/Chat.tsx:1373-1376`、`1408-1411`：输入框/发送按钮在 test mode 下 disabled。
+
+但源码中存在以下未被前端测试模式完全拦截的公网调用路径：
+
+1. **设置页 SearXNG“连通性自检”**
+   - `src/pages/Settings.tsx:710-730` 的按钮只在 `searxBusy` 时 disabled，**没有检查 `RUNTIME_TEST_MODE`**。
+   - 点击后调用 `searxProbe(base)`（`src/api.ts:113`），Rust 命令 `searx_probe`（`src-ttauri/src/lib.rs:760-763`）调用 `search::searx_probe`；`search.rs` 没有 `runtime-test-no-services` 分支。
+   - 因此，测试模式下用户仍可通过该按钮向用户填写的地址发起公网 HTTP(S) 请求。
+   - **判定：CONFIRMED（源码直接证明存在未门控路径）**；本轮实际 TCP 未见此调用，**NOT_FOUND / INCONCLUSIVE**。
+
+2. **Chat 已有消息上的“以图搜图”**
+   - `src/pages/Chat.tsx:1200-1220` 按钮只由 `visionBusy` 控制 disabled，没有 `RUNTIME_TEST_MODE`；`runReverse()`（`Chat.tsx:281-314`）同样没有 test 守卫；确认弹窗按钮 `Chat.tsx:1454` 调用 `runReverse()`。
+   - 点击后调用 `reverseSearch(...)`（`src/api.ts:137`）→ Rust `reverse_search` → `src-tauri/src/reverse.rs` 的 SauceNAO/ascii2d/trace.moe 公网请求；`reverse.rs` 没有 test feature 分支。
+   - 因此，如果页面中存在带图片的历史消息（例如已加载的本地会话），测试模式下该按钮仍可触发第三方上传请求。
+   - **判定：CONFIRMED（源码直接证明存在未门控路径）**；本轮实际 TCP 未见此调用，**NOT_FOUND / INCONCLUSIVE**。
+
+3. **Rust 侧公网命令本身缺少 feature 门控**
+   - `search.rs` 的 `web_search`、`searx_probe`、`fetch_page`、`reverse_image_search`；`reverse.rs` 的 `reverse_search`；`characters.rs` 的 `official_lookup`、`anilist_search_characters` 均没有 `runtime-test-no-services` 编译分支。
+   - 这些命令仍注册在 `lib.rs:593-643` 的 `invoke_handler` 中；前端正常对话入口虽被 test mode 禁用，但上述两个 UI 缺口仍可到达其中一部分命令；直接通过 IPC 调用也可到达未门控命令。
+   - **判定：CONFIRMED**。这不表示这些调用在 T1–T4 中实际发生；只是测试模式覆盖并不完整。
+
+4. **WebView2 Runtime / 宿主组件**
+   - `runtime-test-no-services` 是应用自身的 Rust feature，`VITE_RUNTIME_TEST_NO_SERVICES` 是前端编译常量；它们不等同于对 WebView2 运行时自身全部后台网络行为或宿主组件行为的禁用。
+   - 未发现应用代码对 WebView2 后台网络进行显式禁用；也未发现任何代码或调用栈能把 T1–T4 指认为 WebView2 后台行为。
+   - **判定：INCONCLUSIVE（不是已确认的应用业务调用；不能仅凭进程名归因）**。
+
+### 4.4 前端外部资源/URL 检查
+
+- `index.html:1-12` 仅加载本地 `/src/main.tsx`。
+- `rta-5b-2-min-runtime-r3/dist-test/index.html:6-8` 仅引用本地 `/assets/index-bgqlz-ci.js` 和 `/assets/index-muMMCIw0.css`。
+- 全部 CSS 中未发现 `@import`、`url(http...)`、`@font-face` 或外部 CDN。
+- 外部 URL 仅存在于数据/跳转链接：
+  - `src/adapters/registry.ts:220-353` 的 HuggingFace/ModelScope 文档链接；
+  - `src/components/AdapterPanel.tsx:265-266` 的 `<a target="_blank">`；
+  - `src/scoring.ts:97` 的 AniList 链接。
+- 这些链接不会在应用启动时自动请求；点击外链属于用户操作，`open_url` 通过系统浏览器打开，不在应用进程内发起 HTTP。
+- **判定：NOT_FOUND（自动加载外部资源、CDN、字体、图片或动态 import 外部脚本的代码路径）**。
+
+---
+
+## 5. WebView2 / Tauri 配置调查
+
+### 5.1 实际配置
+
+| 项目 | 检查结果 |
+|---|---|
+| `src-tauri/tauri.conf.json:6-10` | `beforeDevCommand` 为 `npm run dev`，`devUrl` 为 `http://localhost:1420`，`frontendDist` 为 `../dist`；生产构建加载本地前端资源 |
+| `tauri.conf.json:12-26` | 单窗口 `main`，标题 `Captain AI Hub`；未配置额外 WebView 参数 |
+| `tauri.conf.json:27-35` | CSP 为：`default-src 'self'; img-src ...; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:8188 http://127.0.0.1:8188`；`connect-src` 没有公网 HTTPS；图片源仅本地/asset 协议 |
+| `src-tauri/tauri-override.json:1-6` | 仅覆盖 `build.frontendDist` 为 `../rta-5b-2-min-runtime-r3/dist-test`，`beforeBuildCommand` 为空；这是测试前端产物配置 |
+| `src-tauri/capabilities/default.json` | 权限仅 `core:default`；无文件/网络插件权限 |
+| `src-tauri/Cargo.toml:16-37` | features 仅 `custom-protocol`、`runtime-test-no-services`；依赖含 `tauri`（仅 `protocol-asset`）、`reqwest`、`tungstenite`、`sysinfo` 等；**没有 updater、telemetry、analytics 或 tauri-plugin 依赖** |
+| `src-tauri/Cargo.lock` | 存在 `tauri`、`wry`、`webview2-com`、`reqwest`、`tungstenite` 等传递/直接依赖；未发现 `tauri-plugin-*` crate |
+| `src-tauri/src/lib.rs:543-590` | Tauri setup：KB 启动恢复、SQLite、调度器安装与 `spawn`、后台 `boot::ensure_services`；没有自定义 WebView2 环境或浏览参数 |
+| `src-tauri/src/main.rs:1-6` | 仅调用 `captain_ai_hub_lib::run()` |
+| 源码检索 | `src-tauri/src` 中未发现 `WebviewWindowBuilder`、`WebviewBuilder`、`additional_browser_args`、`data_directory`、`navigate`、`load_url` 或自定义 WebView2 初始化代码 |
+| 构建特征 | `target-frontend-fix-001/.../bin-captain-ai-hub.json` 的记录特征为 `["runtime-test-no-services"]`；`dist-test` bundle 含 `RuntimeTestDisabled` 字符串；`vite-build.log` 显示 `rta-5b-2-min-runtime-r3/dist-test` 构建结果 |
+
+### 5.2 分类判断
+
+| 类别 | 判断 | 证据 |
+|---|---|---|
+| A. 应用业务代码直接发起 | 对 T1–T4：**NOT_FOUND（未找到对应启动期公网调用）**；但测试模式下仍存在用户触发的未门控公网路径（见 4.3） | Rust 业务网络目标为本地或用户触发公网；前端启动 effect 无自动公网请求；`runtime-test-no-services` 对本地服务调用有明确门控 |
+| B. 应用加载外部资源间接触发 | **NOT_FOUND** | `index.html`/`dist-test/index.html` 只加载本地脚本与 CSS；无外部字体/CDN/图片；CSP 无公网 `connect-src`/`img-src`；外链仅数据/用户点击 |
+| C. WebView2 Runtime 自身可能触发 | **INCONCLUSIVE**（可能性存在，但不能确认 T1–T4 来自该组件） | Tauri/Wry 使用 WebView2；应用配置未显式禁用 WebView2 后台网络；但源码中没有指向具体公网 IP、域名或 WebView2 网络功能的配置/调用链。不得仅凭 `msedgewebview2.exe` 进程名认定连接来源 |
+| D. 目前无法判断 | **INCONCLUSIVE** | T1–T4 四个公网 TCP 事件没有 DNS/SNI/调用栈证据；主进程与 WebView2 进程各自的 socket 无法由静态源码确定发起者；未发现与四个事件直接对应的应用调用路径 |
+
+---
+
+## 6. 测试模式拦截覆盖分析
+
+### 6.1 覆盖表
+
+| 网络调用 | 所属层 | 启动触发 | 测试模式是否拦截 | 证据 |
+|---|---|---|---|---|
+| Ollama status/models（`/api/version`、`/api/tags`） | React → Rust reqwest | 是（非测试模式） | **是（CONFIRMED）** | `App.tsx:256-272,214-254`；`lib.rs:47-50,103-170` |
+| Ollama chat/stream | React → Rust reqwest | 否（用户发送） | **是（CONFIRMED）** | `Chat.tsx:502-506,317-321`；`lib.rs:47-50,207-360` |
+| AppShell 启动端口探测 | React → Rust TcpStream | 是 | **是（CONFIRMED）** | `AppShell.tsx:65-88`；`boot.rs:34-43,315-329` |
+| Dispatch `ollamaPs` | React → Rust reqwest | 是（5 秒） | **是（CONFIRMED）** | `Dispatch.tsx:35-60`；`system.rs:52-59` |
+| Dispatch `system_stats` / `nvidia-smi` | React → Rust 本地系统信息 | 是（5 秒） | **不适用：不是网络** | `Dispatch.tsx:48-53`；`system.rs:135-209` |
+| Rust progress WebSocket | Rust tungstenite | 启动调用 `progress::spawn()` | **是（CONFIRMED）** | `lib.rs:501`；`progress.rs:108-130` |
+| 调度器 worker / probe / execute | Rust → 本地 Comfy | 启动调用 `sched.spawn()` | **是（CONFIRMED）** | `lib.rs:578-582`；`scheduler.rs:142-150,382-391,989-1046` |
+| `boot::ensure_services` | Rust 后台线程 | 启动 `setup` 中调用 | **是（CONFIRMED）** | `lib.rs:584-590`；`boot.rs:113-166` |
+| ComfyUI status/models/loras/generate/save/cancel 等 | Rust → 本地 8188 | Draw/Beauty/Train 用户操作；状态刷新按前端守卫 | **是（CONFIRMED）** | `comfy.rs:134-158` 及各命令 test 分支；`Draw.tsx:322-326,354-368` |
+| Upscale options（本地扫描） | Rust 文件系统 | 是 | **不适用：无网络** | `Upscale.tsx:50-64`；`upscale.rs:158-181` |
+| Upscale start/status/cancel | Rust → 本地 8188 | 否（用户操作） | **是（CONFIRMED）** | `upscale.rs:106-112,288-...`；前端 `Upscale.tsx:166-167,207-208` |
+| Desk health/windows/shot/locate/preview/after | Rust → 本地 8199/11434 | 远控页 effect 有守卫 | **是（CONFIRMED）** | `desk.rs` 全部命令 test 分支；`Desk.tsx:66-77` |
+| KB embed/models/capabilities | Rust → 本地 11434 | KB 启动/用户操作 | **是（CONFIRMED）** | `kb.rs:967-996,1054-1065,1116-1130,1154-1165`；`Kb.tsx` 启动只用本地 IPC |
+| Train Python helper / submit / cancel / progress / history | Rust → 本地 8188 / helper | 训练页自动读取本地；提交由用户触发 | **是（CONFIRMED）** | `train.rs` test 分支；`Train.tsx:217-233,342-348,399-469` |
+| Filetools agent | Rust → 本地 11434 | 用户操作 | **是（CONFIRMED）** | `filetools.rs:370-382` |
+| Services info/control/probe | Rust → 本地 8188 | 设置页/用户操作 | **是（CONFIRMED）** | `services.rs:931-942,1405-1434,3432-3478` |
+| `search::web_search` / `searx_probe` / `fetch_page` | Rust reqwest → 公网 | 否（用户操作；非启动） | **否（未门控）/部分前端**；SearXNG 自检按钮未禁用 | `search.rs:51-58,299-...`；`Settings.tsx:710-730` |
+| `reverse.rs` 三源以图搜图 | Rust reqwest → 公网 | 否（用户操作） | **否（未门控）/部分前端**；已有消息上的按钮未禁用 | `reverse.rs:104-...`；`Chat.tsx:281-314,1200-1220,1454` |
+| `characters` 官方资料/AniList | Rust reqwest → 公网 | 否（识别流程，需 `sendVision`） | **Rust 未门控；正常 UI 的 `sendVision` 已门控** | `characters.rs:121-229`；`Chat.tsx:317-321` |
+| `scheduler.ts` `profileFor` `/api/show` fetch | React fetch → 本地 11434 | 否（发送时） | **是（CONFIRMED）** | `scheduler.ts:241-253` |
+| `open_url` / 外链 | Rust 启动系统浏览器 | 否（用户点击） | 不涉及应用内网络 | `lib.rs:791-793`；`AdapterPanel.tsx:265-266`；`Markdown.tsx` |
+| WebView2 自身后台网络 | WebView2 运行时 | 不由应用显式触发 | **未被应用 feature 覆盖** | `tauri.conf.json` 未设额外浏览器参数；无 WebView2 初始化源码；结论 **INCONCLUSIVE** |
+
+### 6.2 测试模式覆盖结论
+
+- **CONFIRMED**：`runtime-test-no-services` 对启动时本地服务相关网络调用（Ollama、ComfyUI、Desk、KB embedding、Scheduler、progress WS、boot 服务启动/端口探测）有实际源码门控；前端 App/AppShell/Dispatch/Draw/Settings/Kb/Train/Upscale/Desk 的对应自动路径也有 guard。
+- **CONFIRMED**：前端测试常量来自 `src/api.ts:299-307` 的 `VITE_RUNTIME_TEST_NO_SERVICES`；`dist-test` bundle 含 `RuntimeTestDisabled`；test EXE 的 Rust build fingerprint 特征为 `["runtime-test-no-services"]`；`tauri-override.json` 指向 `dist-test`。
+- **CONFIRMED（覆盖缺口）**：测试模式下仍存在可通过 UI 触发的公网调用：
+  1. 设置页 SearXNG 连通性自检（按钮未禁用；Rust `searx_probe` 未门控）；
+  2. Chat 历史消息上的以图搜图按钮（按钮未禁用；`runReverse`/`reverse_search` 未门控）；
+  3. Rust `search.rs`、`reverse.rs`、`characters.rs` 的公网命令本身没有 feature 分支，直接 IPC 调用也能到达。
+- **INCONCLUSIVE**：WebView2/宿主组件后台网络未被测试模式相关常量覆盖；但无法证明 T1–T4 来自它。
+- **未发现自动启动的公网调用**；上述缺口属于用户操作路径，不能自动解释应用刚启动时的 T1–T4 连接。
+
+---
+
+## 7. 疑似调用与实际 TCP 事件的证据关联
+
+| 实际事件 | 可能对应的源码类别 | 直接证据关联 | 判定 |
+|---|---|---|---|
+| T1：`captain-ai-hub.exe` PID 26348 → `20.184.175.0:443` | Rust 启动期业务网络调用？ | 启动期 Ollama/Comfy/Desk/KB/Scheduler/progress/boot 调用均在 test feature 下被拦截，且目标为本地；未发现启动期公网 HTTP/WS 调用；未发现该 IP/域名在源码中；没有 socket 创建栈或 DNS/SNI | **INCONCLUSIVE（源码未找到直接对应路径）** |
+| T2：`msedgewebview2.exe` PID 27000 → `20.184.175.0:443` | 前端页面自动请求？外部资源？WebView2 运行时？ | 前端启动 effect 无自动公网请求；`fetch` 仅为本地 `/api/show`；WebSocket 仅为本地 8188；CSP 不允许公网 `connect-src`；无外部资源加载；未发现该 IP/域名。WebView2 运行时可能有自身网络行为，但没有对应调用链/配置证据 | **INCONCLUSIVE** |
+| T3：`msedgewebview2.exe` PID 27000 → `40.99.34.2:443`（两个连接） | 同上 | 同 T2；未发现两个连接的携带者、请求 URL、SNI 或发起页面/功能；不能仅凭浏览器进程名归因 | **INCONCLUSIVE** |
+| T4：`msedgewebview2.exe` NetworkService PID 20684 → `150.171.27.11:443` | WebView2 网络服务/浏览器请求 | NetworkService 是 WebView2 网络进程；但源码中没有任何可见配置/调用指向该端点；无对应 SNI/请求日志；无法区分应用页面请求、WebView2 Runtime 自身请求或宿主组件请求 | **INCONCLUSIVE** |
+
+### 7.1 可排除/无法建立关系的部分
+
+- **NOT_FOUND**：T1–T4 与本地 Ollama（11434）、ComfyUI（8188）、Desk（8199）调用之间没有目标地址对应关系；这些调用在测试模式下的启动/自动路径被门控或仅为本地。
+- **NOT_FOUND**：在源码中未找到 `20.184.175.0`、`40.99.34.2`、`150.171.27.11` 字面量或对应域名；没有 DNS 记录可供交叉核对。
+- **NOT_FOUND**：未发现应用级 updater/telemetry/analytics/crash 上传代码。
+- **INCONCLUSIVE**：主进程及所有 WebView2 公网连接均无法与任何具体源码调用建立直接证据关系；没有可通过 HTTP 日志、socket 调用栈或 SNI 做进一步核对的材料。
+
+---
+
+## 8. 无法建立关联的项目
+
+以下项目无法通过本轮源码静态分析确定：
+
+1. **T1 主进程 443 的发起者与用途**：未能将 `captain-ai-hub.exe` PID 26348 的 socket 对应到任何已检查的 Rust 函数；未发现启动期公网请求。  
+   **结论：INCONCLUSIVE。**
+2. **T2/T3 WebView2 浏览器进程 443 的来源**：无法确认是页面请求、外部资源、WebView2 自身后台功能还是宿主组件。  
+   **结论：INCONCLUSIVE。**
+3. **T4 WebView2 NetworkService 443 的来源**：无法确认具体请求 URL、SNI、请求所属页面或组件。  
+   **结论：INCONCLUSIVE。**
+4. **WebView2 Runtime / Tauri / Wry 内部行为**：应用源码没有禁用或配置相关后台网络行为；Cargo.lock 含传递依赖，静态源码无法给出这些依赖在运行时的具体网络发起逻辑。  
+   **结论：INCONCLUSIVE；不能仅凭进程名推断。**
+5. **运行时 TCP 与 HTTP 调用的 PID 级对应关系**：本轮没有重新运行应用，没有抓包/ETW/SNI/socket 创建调用栈；静态分析无法证明某个 socket 属于某个 Rust/前端调用。  
+   **结论：INCONCLUSIVE。**
+6. **测试模式缺口是否在 T1–T4 被利用**：已确认 SearXNG 自检、以图搜图 UI 和 Rust 公网命令存在未门控路径，但没有运行时证据证明此次启动发生过这些用户操作；已知 T1–T4 是启动期连接。  
+   **结论：INCONCLUSIVE（存在代码路径，但无运行关联证据）。**
+
+---
+
+## 9. Git 与工作区保护结果
+
+调查前后记录，项目工作区保持一致：
+
+| 项 | 调查开始/记录 | 调查结束 | 结果 |
+|---|---|---|---|
+| HEAD | `b0592d37622583c6d9ba69e7a2b473d2aab30dd1` | 相同 | 未变化 |
+| branch | `master` | 相同 | 未变化 |
+| `git status --porcelain` 条目数 | 156（43 modified、113 untracked） | 156（43 modified、113 untracked） | 未变化 |
+| status 内容 SHA-256 | `9922339b33a1976cdf95a093b5994fc4a3657a10d2a961527ce667aa93a9783f` | 相同 | 未变化 |
+| 未跟踪/修改文件 | 保留原有全部工作区内容 | 保留原有全部工作区内容 | 未清理、未改写 |
+| Git 写操作 | 无 | 无 | 未执行 reset/clean/checkout/stash/commit/add |
+| Captain 进程 | 调查期间未启动 | 结束查询为 0 | 未启动/关闭应用 |
+
+本轮检查只使用了只读读取、模式检索和 Git 只读命令；没有运行测试或构建命令，也没有在项目目录创建报告或临时文件。
+
+**判定：Git 与工作区保护 CONFIRMED（调查前后 HEAD、branch、status 内容一致；未执行任何写操作）。**
+
+---
+
+## 10. 最终结论
+
+| 结论项 | 判定 |
+|---|---|
+| Rust 启动期业务代码存在公网 HTTP/WS 调用 | **NOT_FOUND**（检查范围内未发现） |
+| Rust 本地服务调用受 `runtime-test-no-services` 控制 | **CONFIRMED**（Ollama/Comfy/Desk/KB/Scheduler/progress/boot/Services/Filetools/Train 等有对应 test 分支或本地 helper 门控） |
+| 前端启动 effect 自动发起公网请求 | **NOT_FOUND**（启动 effect 调用 Ollama/Comfy 时均有守卫，其他为本地/本地扫描） |
+| 前端加载外部脚本/字体/图片/CDN | **NOT_FOUND**（本地资源；CSP 无公网连接源；外链仅用户点击） |
+| 应用级 updater/telemetry/analytics/license/version check/crash 上传 | **NOT_FOUND**（应用源码未发现；Cargo 无相关 plugin 依赖） |
+| 测试模式覆盖不完整（用户触发的公网路径） | **CONFIRMED**：Settings SearXNG 自检按钮未禁用；Chat 以图搜图按钮未禁用；Rust `search.rs`/`reverse.rs`/`characters.rs` 公网命令未门控 |
+| 测试模式是否覆盖 WebView2 Runtime 后台网络 | **INCONCLUSIVE / 不能确认**；应用 feature 不等价于 WebView2 运行时全部网络行为 |
+| T1 主进程 443 与源码的关联 | **INCONCLUSIVE**（未找到对应调用；不能凭主进程拥有 socket 就归因） |
+| T2/T3/T4 WebView2 443 与源码的关联 | **INCONCLUSIVE**（无法确认来源；不能仅凭进程名归因） |
+| Git/工作区保护 | **CONFIRMED**（HEAD、branch、status 内容前后一致；无写操作） |
+
+**最终结论：**
+
+1. **CONFIRMED**：就检查范围而言，应用的 Rust 与 React 启动流程已对本地服务和后台网络任务应用 `runtime-test-no-services` / `VITE_RUNTIME_TEST_NO_SERVICES` 门控；没有找到应用启动时主动访问 T1–T4 公网地址的业务代码路径；未发现应用级更新、遥测、分析或崩溃上传代码。
+2. **CONFIRMED**：测试模式存在用户触发的未覆盖公网路径（设置页 SearXNG 自检、已有消息上的以图搜图、Rust 侧未门控的搜索/检索命令）。这些路径没有在已知运行时事件中被证明被触发，不能自动解释启动期的 T1–T4。
+3. **INCONCLUSIVE**：`captain-ai-hub.exe` PID 26348、WebView2 PID 27000 与 NetworkService PID 20684 的四组公网 443 连接，无法用当前源码和现有运行时证据确定来源或用途。特别是主进程 443 连接，在 Rust 业务源码中没有对应调用路径；WebView2 运行时/宿主组件的可能性存在，但没有直接证据，不能仅凭进程名认定。
+4. **本轮未进行任何修复或运行验证，等待独立复审。** 若需确定 T1–T4 来源，下一步必须在获得授权后使用运行时 DNS/SNI、ETW/socket 创建调用栈或代理侧请求日志，而不能继续凭 IP、进程名或静态猜测归因。
