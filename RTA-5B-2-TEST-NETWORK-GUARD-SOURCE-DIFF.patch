@@ -1,0 +1,177 @@
+diff --git a/src-tauri/src/characters.rs b/src-tauri/src/characters.rs
+index a0151cd77003405f095fb96026d670e455069f64..10e144b499b972a39b79b27a886ae5610313f769 100644
+--- a/src-tauri/src/characters.rs
++++ b/src-tauri/src/characters.rs
+@@ -120,6 +120,17 @@ pub fn classify_source(url: &str) -> &'static str {
+ /// 官方资料检索：复用既有 Bing/360 搜索，按来源分级并让官方结果排在最前。
+ #[tauri::command]
+ pub async fn official_lookup(query: String, limit: Option<usize>) -> LookupOutcome {
++    #[cfg(feature = "runtime-test-no-services")]
++    {
++        let _ = limit;
++        return LookupOutcome {
++            query: query.clone(),
++            hits: Vec::new(),
++            official_count: 0,
++            error: Some(crate::RUNTIME_TEST_DISABLED.to_string()),
++            ms: 0,
++        };
++    }
+     let started = std::time::Instant::now();
+     let limit = limit.unwrap_or(6).clamp(1, 10);
+     let out = search::web_search(&query, limit).await;
+@@ -162,6 +173,16 @@ pub async fn official_lookup(query: String, limit: Option<usize>) -> LookupOutco
+ /// AniList 角色检索（社区数据库，免费、无需 Key）。
+ #[tauri::command]
+ pub async fn anilist_search_characters(keyword: String, limit: Option<usize>) -> AniOutcome {
++    #[cfg(feature = "runtime-test-no-services")]
++    {
++        let _ = limit;
++        return AniOutcome {
++            query: keyword.clone(),
++            items: Vec::new(),
++            error: Some(crate::RUNTIME_TEST_DISABLED.to_string()),
++            ms: 0,
++        };
++    }
+     let started = std::time::Instant::now();
+     let per_page = limit.unwrap_or(3).clamp(1, 5);
+     let query = r#"
+diff --git a/src-tauri/src/reverse.rs b/src-tauri/src/reverse.rs
+index aa70a5799794ab0182930286fa1328ff040e0a54..a1e7c327e1245f96fc3c40930ce4cf9cea6ae658 100644
+--- a/src-tauri/src/reverse.rs
++++ b/src-tauri/src/reverse.rs
+@@ -345,6 +345,18 @@ pub async fn reverse_search(
+     provider: String,
+     api_key: Option<String>,
+ ) -> ReverseOutcome {
++    #[cfg(feature = "runtime-test-no-services")]
++    {
++        let needs_proxy = provider != "trace";
++        let _ = (image_b64, api_key);
++        return ReverseOutcome {
++            provider: provider.clone(),
++            matches: Vec::new(),
++            error: Some(crate::RUNTIME_TEST_DISABLED.to_string()),
++            needs_proxy,
++            ms: 0,
++        };
++    }
+     let started = Instant::now();
+     let needs_proxy = provider != "trace";
+     let mut outcome = ReverseOutcome {
+diff --git a/src-tauri/src/search.rs b/src-tauri/src/search.rs
+index 6277e0071275582bb9b8ef3e17f835fda40bfbd3..9d373486ad15067f1a35ce77ed3e7e6f7d86b424 100644
+--- a/src-tauri/src/search.rs
++++ b/src-tauri/src/search.rs
+@@ -452,6 +452,11 @@ async fn search_searx(base: &str, q: &str, limit: usize) -> Result<Vec<Hit>, Str
+ 
+ /// 连通性自检：返回可用引擎数与首条结果标题
+ pub async fn searx_probe(base: &str) -> Result<String, String> {
++    #[cfg(feature = "runtime-test-no-services")]
++    {
++        let _ = base;
++        return Err(crate::RUNTIME_TEST_DISABLED.to_string());
++    }
+     let base = base.trim().trim_end_matches('/');
+     if base.is_empty() {
+         return Err("base 为空".into());
+@@ -488,6 +493,17 @@ pub async fn searx_probe(base: &str) -> Result<String, String> {
+ 
+ /// 依次尝试 [SearXNG] → 360 → Bing，返回第一个成功引擎的结果
+ pub async fn web_search(query: &str, limit: usize) -> SearchOutcome {
++    #[cfg(feature = "runtime-test-no-services")]
++    {
++        let _ = limit;
++        return SearchOutcome {
++            query: query.to_string(),
++            engine: "-".into(),
++            results: Vec::new(),
++            error: Some(crate::RUNTIME_TEST_DISABLED.to_string()),
++            ms: 0,
++        };
++    }
+     let started = Instant::now();
+     let q = query.trim();
+     if q.is_empty() {
+@@ -580,6 +596,18 @@ fn extract_published(html: &str, text: &str) -> Option<String> {
+ 
+ /// 抓取网页正文（只读文本，最多约 6000 字）
+ pub async fn fetch_page(url: &str) -> PageDoc {
++    #[cfg(feature = "runtime-test-no-services")]
++    {
++        return PageDoc {
++            url: url.to_string(),
++            site: host_of(url),
++            title: String::new(),
++            published: None,
++            text: String::new(),
++            error: Some(crate::RUNTIME_TEST_DISABLED.to_string()),
++            ms: 0,
++        };
++    }
+     let started = Instant::now();
+     let fail = |msg: String| PageDoc {
+         url: url.to_string(),
+@@ -681,6 +709,16 @@ fn secs_to_hms(t: f64) -> String {
+ 
+ /// 把前端传来的 base64 图片 POST 给 trace.moe，返回最可能的动画出处
+ pub async fn reverse_image_search(image_b64: String) -> ReverseOutcome {
++    #[cfg(feature = "runtime-test-no-services")]
++    {
++        let _ = image_b64;
++        return ReverseOutcome {
++            provider: "trace.moe".into(),
++            results: Vec::new(),
++            error: Some(crate::RUNTIME_TEST_DISABLED.to_string()),
++            ms: 0,
++        };
++    }
+     let started = Instant::now();
+     let mut outcome = ReverseOutcome {
+         provider: "trace.moe".into(),
+diff --git a/src/pages/Chat.tsx b/src/pages/Chat.tsx
+index 9a6c7ffd278ac4582670a4a1a2bb5a9eb09408da..68d9fc3bb6759b3bef4a7fe689b3c5bf921c83d5 100644
+--- a/src/pages/Chat.tsx
++++ b/src/pages/Chat.tsx
+@@ -279,6 +279,11 @@ export default function Chat({
+ 
+   /** 反向搜图：必须先经用户确认，确认后才把图片发给第三方源（trace.moe / SauceNAO / ascii2d） */
+   const runReverse = async () => {
++    if (RUNTIME_TEST_MODE) {
++      setNotice(RUNTIME_TEST_DISABLED);
++      setConsent(null);
++      return;
++    }
+     const job = consent;
+     if (!job) return;
+     setConsent(null);
+@@ -1199,7 +1204,8 @@ export default function Chat({
+                     )}
+                     <button
+                       className="ghost-btn"
+-                      disabled={visionBusy}
++                      disabled={RUNTIME_TEST_MODE || visionBusy}
++                      title={RUNTIME_TEST_MODE ? RUNTIME_TEST_DISABLED : undefined}
+                       onClick={() => {
+                         let src = "";
+                         for (let j = i - 1; j >= 0; j -= 1) {
+diff --git a/src/pages/Settings.tsx b/src/pages/Settings.tsx
+index 9485c6634066d47ce529b2a2f4ef120cb69c6f22..9213c2e6e3c0e7c5b6a6a2a4a1f29e38cd3b73b6 100644
+--- a/src/pages/Settings.tsx
++++ b/src/pages/Settings.tsx
+@@ -709,8 +709,13 @@ export default function Settings({
+               />
+               <button
+                 className="ghost-btn small"
+-                disabled={searxBusy}
++                disabled={RUNTIME_TEST_MODE || searxBusy}
++                title={RUNTIME_TEST_MODE ? RUNTIME_TEST_DISABLED : undefined}
+                 onClick={async () => {
++                  if (RUNTIME_TEST_MODE) {
++                    setSearxMsg(RUNTIME_TEST_DISABLED);
++                    return;
++                  }
+                   const base = (settings.searxBaseUrl || "").trim();
+                   if (!base) {
+                     setSearxMsg("先填地址，例如 http://127.0.0.1:8888");
