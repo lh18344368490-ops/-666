@@ -1,0 +1,43 @@
+--- CAH-AILS-STYLE-E1-100-AUTHORIZATION-DRAFT-REVISION-001-FINAL.md
++++ CAH-AILS-STYLE-E1-100-AUTHORIZATION-DRAFT-REVISION-002-FINAL.md
+@@ -1,10 +1,10 @@
+-# CAH-AILS-STYLE-E1-100-AUTHORIZATION-DRAFT-REVISION-001-FINAL
++# CAH-AILS-STYLE-E1-100-AUTHORIZATION-DRAFT-REVISION-002-FINAL
+ 
+ **E1-100 单次 Bucket-V1 / 100 optimizer steps LoRA 训练实验最终授权草案（待负责人授权）**
+ 
+-- 修订任务：`CAH-AILS-STYLE-E1-100-AUTHORIZATION-DRAFT-REVISION-001`
++- 修订任务：`CAH-AILS-STYLE-E1-100-PATH-VERIFICATION-FIX-001`
+ - 草案状态：**DRAFT_AWAITING_OWNER_AUTHORIZATION**
+-- 修订自：`CAH-AILS-STYLE-E1-100-AUTHORIZATION-DRAFT-001.md`（原草案保留、不覆盖；SHA-256 `D497A63EDE3E6D0663CC0BBEA40E4220553C1DB6D04BE6076B90259375C5FF85`）
++- 修订自：`CAH-AILS-STYLE-E1-100-AUTHORIZATION-DRAFT-REVISION-001-FINAL.md`（SHA-256 `DABF151EFCA0513624620BFD597B1340B53A75940B5704D489D4079DAC556787`）；原 Rev.001 与更早的 `CAH-AILS-STYLE-E1-100-AUTHORIZATION-DRAFT-001.md`（SHA-256 `D497A63EDE3E6D0663CC0BBEA40E4220553C1DB6D04BE6076B90259375C5FF85`）均保留、不覆盖
+ - 项目：`D:\AI-Development\Projects\CaptainAIHub`
+ - 基线：`master` / `b0592d37622583c6d9ba69e7a2b473d2aab30dd1`
+ - **本文件仍是待审批草案，不是已生效的训练、推理或应用启动授权。** 只有项目负责人明确授权 E1-100 后，才可进入执行。执行时允许启动已存在且经确认的 Captain AI Hub EXE 与必要的本地 ComfyUI；但不得构建、替换生产 EXE、安装/升级依赖或修改源码。
+@@ -45,7 +45,7 @@
+   - 上述值是本次修订的只读预检记录；**E1 执行前必须重新核对路径、大小、SHA-256、版本以及与 B2 环境的兼容性**。任一项无法确认、文件变化或哈希不匹配 → 立即停止，不构建、不替换、不自动改用其他 EXE。若负责人指定其他已有 EXE，必须事先提供其路径/大小/SHA-256/版本及与 B2 兼容性依据，并在执行前同样核对；未确认前停止。
+   - 该既有验证版 EXE 的 UI 可能仍显示旧 Alpha 文案；不得依据界面标签推断 `TrainLoraNode` 的真实 Alpha 输入。必须按 B2 已验证的节点输入与历史参数确认 Alpha 固定 1.0（无独立 alpha 输入）；若无法确认，停止。
+ - ComfyUI 版本：**0.47.3**（与 B2 已验证环境一致）；只允许启动已存在且确认的本地 ComfyUI 0.47.3。
+-- 底模：`D:\Comfy-Desktop\ComfyUI-Shared\models\checkpoints\sd_xl_base_1.0.safetensors`（已有 B2 使用环境）。
++- 底模：`D:\Comfy-Desktop\ComfyUI-Shared\models\checkpoints\sd_xl_base_1.0.safetensors`（已有 B2 使用环境）。本次修订只读核验（2026-12-15）：文件存在；实际绝对路径即此路径；大小 **6,938,078,334 B**；SHA-256 **`31E35C80FC4829D14F90153F4C74CD59C90B779F6AFE05A74CD6120B893F7E5B`**；E1 执行前必须重新核对该文件的存在、绝对路径、大小和 SHA-256，任何一项无法确认即停止，不猜测、不替换模型。
+ - **执行授权范围（仅获负责人明确授权后）：** 允许启动已存在且经确认的 Captain AI Hub EXE 和必要的本地 ComfyUI；**不允许构建、替换生产 EXE、安装依赖、升级/降级依赖、启动额外服务或修改配置**。不得手工修改 ComfyUI 工作流或用外部脚本绕过 Captain AI Hub 提交训练；不得为记录每图采样次数修改 ComfyUI 源码、工作流或新增节点。
+ - 允许写入的新产物：由本次应用创建的 `cah_bucket_yslx_style_e1_<owner>` 临时 input 子目录、E1 新 LoRA 输出/共享登记副本、本次运行日志和显存监控记录、本次执行报告。
+ 
+@@ -83,7 +83,7 @@
+ | 参数 | E1-100 固定值 | 证据/说明 |
+ |---|---|---|
+ | Dataset | `D:\AI-Development\Projects\CaptainAIHub\artifacts\ai-lora-studio\datasets\yslx-style-bucket-v1` | 20 张图片 + 20 个同名 Caption；13/4/3；复用，不重新生成 |
+-| Base model | `sd_xl_base_1.0.safetensors` | SDXL Base 1.0 |
++| Base model | 实际文件：`D:\Comfy-Desktop\ComfyUI-Shared\models\checkpoints\sd_xl_base_1.0.safetensors`；ComfyUI 模型选择名（ckpt_name）：`sd_xl_base_1.0.safetensors` | SDXL Base 1.0；大小 **6,938,078,334 B**；SHA-256 `31E35C80FC4829D14F90153F4C74CD59C90B779F6AFE05A74CD6120B893F7E5B`（见 2.1） |
+ | Existing LoRA | `[None]`（不接续 B2/C1） | `TrainLoraNode` 输入；必须新初始化 |
+ | Algorithm | LoRA | B2 已验证 |
+ | Rank | 16 | 2D LoRA adapter |
+@@ -148,7 +148,7 @@
+ 2. 核对 Git `master`、HEAD `b0592d37622583c6d9ba69e7a2b473d2aab30dd1`、工作区保护状态；记录 porcelain 数量（基线 162）。
+ 3. 核对 ComfyUI 版本为 0.47.3；确认所需节点存在：`LoadImageTextDataSetFromFolder`、`MakeTrainingDataset`、`ResolutionBucket`、`TrainLoraNode`、`SaveLoRA`；记录当前 ComfyUI/相关服务状态（不停止用户已有服务）。
+ 4. 复核 Bucket-v1 20 张图 + 20 份同名 TXT、每份含触发词 `yslx_style`、20/20 配对；复核图片尺寸/哈希与 manifest；确认 384×576=13、384×704=4、576×384=3；无 1024×1024、无缺失/空 Caption。
+-5. 复核 V1/Bucket manifest、B2/C1 LoRA、原始素材、历史报告与项目关键源码哈希；确认保护对象无变化。
++5. 复核 SDXL Base 1.0 实际文件存在、绝对路径（`D:\Comfy-Desktop\ComfyUI-Shared\models\checkpoints\sd_xl_base_1.0.safetensors`）、大小 **6,938,078,334 B** 与 SHA-256 `31E35C80FC4829D14F90153F4C74CD59C90B779F6AFE05A74CD6120B893F7E5B`，确认与 2.1/3.2 一致；同时复核 V1/Bucket manifest、B2/C1 LoRA、原始素材、历史报告与项目关键源码哈希；确认保护对象无变化。
+ 6. 复核新输出名/前缀无碰撞（两个 loras 目录及 input 目录）。
+ 7. 读取 GPU 基线（显存占用/总量/温度/utilization）、系统内存/磁盘空间；记录时间、进程和端口现状；不停止用户已有服务。
+ 8. 提交前确认 ComfyUI 队列为空；记录 `jobs.json` 当前条目数/哈希/大小。
