@@ -1,0 +1,443 @@
+{
+  "task_id": "CAH-AILS-STYLE-E3-CAPTION-V2-CONTENT-REVIEW-001",
+  "status": "COMPLETED",
+  "project": "D:\\AI-Development\\Projects\\CaptainAIHub",
+  "repository": "lh18344368490-ops/-666",
+  "input_files": {
+    "caption_v2_json": "C:\\Users\\LH183\\OneDrive\\文档\\deepseek-harness\\default-workspace\\CAH-AILS-STYLE-E3-CAPTION-V2-REVISED-001.json",
+    "caption_v2_json_sha256": "707D83F28B4237535738B27EA3BF3C3DFFF269955C6777D249FD134F0A6B4A6B",
+    "revision_report": "C:\\Users\\LH183\\OneDrive\\文档\\deepseek-harness\\default-workspace\\CAH-AILS-STYLE-E3-CAPTION-DESIGN-REVISION-REPORT-001.md",
+    "revision_report_sha256": "689DEE149E43ECC1AB36CAA108711EB4A29DC9B759127F9504B5D1554094F706",
+    "original_images_dir": "D:\\Pixiv 画师「永世离香」（ID：30533471）"
+  },
+  "scope": "READ_ONLY_REVIEW_OF_20_CAPTION_V2_DRAFTS",
+  "status_values": {
+    "E3_CAPTION_V2_CONTENT_REVIEW": "COMPLETED",
+    "E3_CAPTION_V2_DATASET": "NOT_CREATED",
+    "E3_TRAINING": "NOT_AUTHORIZED"
+  },
+  "summary": {
+    "total": 20,
+    "PASS": 12,
+    "PASS_WITH_NOTES": 2,
+    "NEEDS_REVISION": 6
+  },
+  "items": [
+    {
+      "index": 1,
+      "filename": "p01_151591761_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p01_151591761_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。暖色逆光及柔光散景、皮肤柔亮与腮红、黑发细束高光、红眼高光、细轮廓线和衣褶均可从原图观察到；未出现无法确认的材质断言。",
+      "content_accuracy": "准确。黑长发、红眼、黑红日式服装、执折扇与抬臂、日式庭园和红叶均可见；`kimono` 是可见服装类型的概括性表述。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见前侧红眼、左手抬扇与宽袖展开，背景为庭园、红叶与木质回廊。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long black hair, red eyes, black and red kimono, holding folding fan, arm raised, Japanese garden, autumn",
+      "suggested_style_line": "semi-realistic anime painting, warm backlight with soft bloom, luminous skin with soft blush, glossy fine hair strands, bright layered eye highlights, fine outlines and detailed fabric folds",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long black hair, red eyes, black and red kimono, holding folding fan, arm raised, Japanese garden, autumn",
+        "style_line": "semi-realistic anime painting, warm backlight with soft bloom, luminous skin with soft blush, glossy fine hair strands, bright layered eye highlights, fine outlines and detailed fabric folds",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "服装是否严格属于传统 kimono 存在分类宽泛性；不影响当前描述可用性。"
+    },
+    {
+      "index": 2,
+      "filename": "p01_151769840_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p01_151769840_by_永世离香.png",
+      "status": "NEEDS_REVISION",
+      "style_accuracy": "风格行准确。暖金逆光、透亮发缘、柔亮肤色与暖腮红、蕾丝和反光高光、柔焦散景均有可见依据；风格行无需强制修改。",
+      "content_accuracy": "内容行不完整，且 JSON 剩余不确定项不准确。原图双眼可见紫色虹膜（头略低垂、视线向下，但未被发丝完全遮挡）；当前内容行删除了 `purple eyes`，不确定项却称眼睛受下视和发丝遮挡。",
+      "phrases_to_modify": "内容行补充 `purple eyes`；修正/删除不确定项“眼睛受下视和发丝遮挡，不写眼色、眼睛高光”。",
+      "modification_reason": "原图眼部区域可见双眼紫色虹膜与高光；额前发丝未遮住双眼。保留可观察眼色可以提高内容准确性，同时不增加未见的眼部结构断言。",
+      "visible_evidence": "原图 `p01_151769840_by_永世离香.png`：双眼在向日葵光线下可见，虹膜呈紫/紫色调；发丝主要位于额前。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long white hair, purple eyes, cream puff-sleeve dress, white rose hair ornament, holding watering can, sunflower garden",
+      "suggested_style_line": "semi-realistic anime illustration, golden-hour backlight, translucent glowing hair edges, luminous skin with warm blush, detailed lace and bright reflective highlights, soft bokeh bloom",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long white hair, purple eyes, cream puff-sleeve dress, white rose hair ornament, holding watering can, sunflower garden",
+        "style_line": "semi-realistic anime illustration, golden-hour backlight, translucent glowing hair edges, luminous skin with warm blush, detailed lace and bright reflective highlights, soft bokeh bloom",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "眼部具体高光/瞳孔结构不做过细断言；浇水壶材质不鉴定。"
+    },
+    {
+      "index": 3,
+      "filename": "p01_151891635_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p01_151891635_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。暖壁炉光与冷色窗光并置、发光分层眼睛、柔亮皮肤与腮红、细发丝高光、针织和蕾丝纹理可见；无材质越界。",
+      "content_accuracy": "准确。棕长发、粉眼、奶油色蕾丝上衣、针织开衫、白短裤、跪坐在毛绒地毯、手指向前、壁炉和室内均可观察。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图右侧可见壁炉火光，左侧/后方为窗与冷光；人物以手指向镜头，长棕发和粉眼清楚。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long brown hair, pink eyes, cream lace top, knit cardigan, white shorts, kneeling on fluffy rug, pointing forward, fireplace, indoor",
+      "suggested_style_line": "semi-realistic anime rendering, warm firelight with cool window fill, glowing layered eyes, luminous skin with soft blush, fine hair strands with bright highlights, detailed knit and lace textures",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long brown hair, pink eyes, cream lace top, knit cardigan, white shorts, kneeling on fluffy rug, pointing forward, fireplace, indoor",
+        "style_line": "semi-realistic anime rendering, warm firelight with cool window fill, glowing layered eyes, luminous skin with soft blush, fine hair strands with bright highlights, detailed knit and lace textures",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "针织/蕾丝的具体纤维不鉴定；仅描述可见纹理。"
+    },
+    {
+      "index": 4,
+      "filename": "p01_152158438_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p01_152158438_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。冷蓝夜光与金色暖光点缀、柔亮浅肤、白色细发丝高光、金黄分层眼睛、亮面高光和细轮廓均可见；无未确认材质断言。",
+      "content_accuracy": "准确。白色长发、猫耳状头饰、金黄眼、黑色外套、红色高领、黑色连裤袜、黑色短靴、坐旋转木马并握杆均可观察。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见金色旋转木马灯饰与蓝色夜空、人物坐在木马上握杆；两眼为金/黄色并有高光。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long white hair, cat ears, golden eyes, black coat, red turtleneck, black pantyhose, black heeled boots, sitting on carousel horse, holding pole, carousel",
+      "suggested_style_line": "semi-realistic anime painting, cool night light with warm accents, luminous pale skin, glossy fine hair strands, glowing layered eyes, crisp glossy highlights and fine outlines",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long white hair, cat ears, golden eyes, black coat, red turtleneck, black pantyhose, black heeled boots, sitting on carousel horse, holding pole, carousel",
+        "style_line": "semi-realistic anime painting, cool night light with warm accents, luminous pale skin, glossy fine hair strands, glowing layered eyes, crisp glossy highlights and fine outlines",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "猫耳为可见头部装饰，不判定其设定属性；亮面衣物材质不鉴定。"
+    },
+    {
+      "index": 5,
+      "filename": "p02_151591761_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p02_151591761_by_永世离香.png",
+      "status": "NEEDS_REVISION",
+      "style_accuracy": "风格行基本准确。冷月光夜景、亮面衣褶与蕾丝、柔亮浅肤、可见眼部高光、柔和光晕均有依据；`bright eye highlights` 对可见单眼成立，无需强制改动。",
+      "content_accuracy": "`golden eyes` 复数不准确：原图仅一只金黄色眼可见，另一只被长刘海遮住。`standing on balcony` 的下半身不可见；改为可见的 `at balcony railing` 更稳妥。",
+      "phrases_to_modify": "`golden eyes` → `one visible golden eye`；`standing on balcony` → `at balcony railing`。",
+      "modification_reason": "原图中长刘海遮住一侧眼，另一侧可见金黄色虹膜与高光；画面只显示上半身及阳台石栏，无法确认站姿。",
+      "visible_evidence": "原图 `p02_151591761_by_永世离香.png`：右侧眼可见金黄色；左侧眼被黑发遮挡；前方可见石质阳台栏杆。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long black hair, one visible golden eye, dark red dress, lace trim, bat-shaped hair ornaments, holding wine glass, at balcony railing, night, full moon",
+      "suggested_style_line": "refined semi-realistic anime illustration, cool moonlit ambience, glossy fabric folds and lace texture, luminous pale skin, bright eye highlights, gentle bloom",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long black hair, one visible golden eye, dark red dress, lace trim, bat-shaped hair ornaments, holding wine glass, at balcony railing, night, full moon",
+        "style_line": "refined semi-realistic anime illustration, cool moonlit ambience, glossy fabric folds and lace texture, luminous pale skin, bright eye highlights, gentle bloom",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "被遮挡眼无法评价；不推断站姿或下半身。"
+    },
+    {
+      "index": 6,
+      "filename": "p02_151854809_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p02_151854809_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。暖琥珀室内光、细束金发高光、柔亮皮肤与腮红、可见的细节眼睛、衣褶与蓬松玩偶纹理均有依据；无特定纤维断言。",
+      "content_accuracy": "准确。金色长发高马尾、金眼、黑色高领、酒红外套、棕色百褶裙、抱玩偶、商店室内和木架均可见。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见高马尾金发、柜台木架与礼盒、人物双手抱蓬松玩偶，整体暖色室内光。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long blonde hair, high ponytail, golden eyes, black turtleneck, burgundy coat, brown pleated skirt, holding plush toy, shop interior, wooden shelves",
+      "suggested_style_line": "semi-realistic anime rendering, warm amber interior light, glossy fine-strand hair, luminous skin with soft blush, detailed layered eyes, painted fabric folds and fluffy texture",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long blonde hair, high ponytail, golden eyes, black turtleneck, burgundy coat, brown pleated skirt, holding plush toy, shop interior, wooden shelves",
+        "style_line": "semi-realistic anime rendering, warm amber interior light, glossy fine-strand hair, luminous skin with soft blush, detailed layered eyes, painted fabric folds and fluffy texture",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "玩偶/外套的具体纤维与材质不鉴定。"
+    },
+    {
+      "index": 7,
+      "filename": "p02_151891635_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p02_151891635_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。暖色低照度室内光、平滑柔亮皮肤、白发暖色轮廓光、带装饰刺绣的深红服饰厚重褶皱、细线均可见；无材质断言越界。",
+      "content_accuracy": "准确。白色长发、闭眼、深红和服、华丽纹样/刺绣、发饰、跪坐、吹横笛、圆形窗与木质室内均可观察；`flute` 未推断具体材质。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见闭眼侧脸、双手横持金色乐器、圆形格窗与暖色室内；衣料有金色纹样。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long white hair, closed eyes, dark red kimono, ornate embroidery, hair ornament, kneeling, playing flute, round window, wooden interior",
+      "suggested_style_line": "semi-realistic anime painting, warm low-key interior light, luminous smooth skin, fine hair strands with warm rim, deep rich fabric folds with ornate embroidery, delicate thin outlines",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long white hair, closed eyes, dark red kimono, ornate embroidery, hair ornament, kneeling, playing flute, round window, wooden interior",
+        "style_line": "semi-realistic anime painting, warm low-key interior light, luminous smooth skin, fine hair strands with warm rim, deep rich fabric folds with ornate embroidery, delicate thin outlines",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "乐器具体材质、和服装饰的工艺细节不鉴定。"
+    },
+    {
+      "index": 8,
+      "filename": "p03_151591761_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p03_151591761_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。明亮高调日光与饱和粉彩、发丝亮面高光、柔亮皮肤与腮红、明亮分层眼睛、薄纱透感和干净轮廓可见；无未确认材质断言。",
+      "content_accuracy": "准确。粉色长发、紫眼、发饰、白色无袖短上衣、浅蓝短裤、粉色薄纱开衫、冰淇淋、手机自拍、明亮街道和店面前景均可观察。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见举手机自拍、手持冰淇淋、粉色薄纱与浅蓝短裤、背景商店立面与街面。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long pink hair, purple eyes, hair ornaments, white sleeveless cropped top, light blue shorts, sheer pink cardigan, holding ice cream cone, holding smartphone, selfie, bright street, storefront",
+      "suggested_style_line": "semi-realistic anime illustration, bright high-key daylight with saturated pastel palette, glossy hair with crisp specular ribbons, luminous skin with soft blush, bright layered eyes, sheer fabric translucency and clean contours",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long pink hair, purple eyes, hair ornaments, white sleeveless cropped top, light blue shorts, sheer pink cardigan, holding ice cream cone, holding smartphone, selfie, bright street, storefront",
+        "style_line": "semi-realistic anime illustration, bright high-key daylight with saturated pastel palette, glossy hair with crisp specular ribbons, luminous skin with soft blush, bright layered eyes, sheer fabric translucency and clean contours",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "薄纱的具体纤维不鉴定。"
+    },
+    {
+      "index": 9,
+      "filename": "p03_151809312_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p03_151809312_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。明亮冷日光、发丝蓝白边光、浅色柔亮皮肤、明亮分层眼睛、亮面高光与干净细线均可见；无特定亮面材质断言。",
+      "content_accuracy": "准确。白色双马尾/辫子、蓝眼、黑色亮面上衣、紫黑外套、发饰、蓝色圆形饰物、手放拉链、栏杆与海/水景均可观察。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见双马尾和辫子、蓝眼、黑亮拉链上衣、紫黑外套、蓝色圆形颈饰、背景白色栏杆与海面。",
+      "suggested_content_line": "yslx_style, 1girl, solo, white hair, twin tails, braids, blue eyes, black glossy top, purple and black jacket, hair ornaments, blue circular ornament, hand on zipper, railing, sea",
+      "suggested_style_line": "semi-realistic anime rendering, bright cool daylight, crisp blue-white rim highlights on hair, luminous pale skin, bright layered eyes, high-gloss surface highlights with clean fine linework",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, white hair, twin tails, braids, blue eyes, black glossy top, purple and black jacket, hair ornaments, blue circular ornament, hand on zipper, railing, sea",
+        "style_line": "semi-realistic anime rendering, bright cool daylight, crisp blue-white rim highlights on hair, luminous pale skin, bright layered eyes, high-gloss surface highlights with clean fine linework",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "黑色亮面上衣的具体材质不确认；未断言皮革/涂层。"
+    },
+    {
+      "index": 10,
+      "filename": "p04_151591761_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p04_151591761_by_永世离香.png",
+      "status": "PASS_WITH_NOTES",
+      "style_accuracy": "基本准确。高调樱花光、明亮衣褶与边饰、细轮廓、粉色散景可见；`translucent backlit hair edges` 在深发多人场景中“半透明”证据偏弱，建议可选改写为 `soft backlit hair edges`。",
+      "content_accuracy": "准确。2 女 1 男；左侧黑发猫耳、红白和风服饰少女坐姿，白衣男孩，远处红白裙小女孩跑动，樱花公园春日均可观察；多人属性归属基本明确。",
+      "phrases_to_modify": "可选：`translucent backlit hair edges` → `soft backlit hair edges`；无强制内容修改。",
+      "modification_reason": "左侧深色头发与远景人物的逆光边缘发亮可见，但没有足够证据说明头发“半透明”；柔化边光描述更保守。服装 `red and white kimono` 为风格化日式服装概括，可保留。",
+      "visible_evidence": "原图左侧深发少女、白衣男孩、远处奔跑的小女孩分别可辨；樱花树、草地与粉色散景清晰。",
+      "suggested_content_line": "yslx_style, 2girls, 1boy, black-haired cat-eared girl in red and white kimono sitting, boy in white ceremonial uniform, small girl in red and white dress running, cherry blossom park, spring",
+      "suggested_style_line": "semi-realistic anime painting, high-key spring blossom light, translucent backlit hair edges, crisp fabric folds and trim highlights, delicate thin contours, pastel pink bloom",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 2girls, 1boy, black-haired cat-eared girl in red and white kimono sitting, boy in white ceremonial uniform, small girl in red and white dress running, cherry blossom park, spring",
+        "style_line": "semi-realistic anime painting, high-key spring blossom light, translucent backlit hair edges, crisp fabric folds and trim highlights, delicate thin contours, pastel pink bloom",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "可将 `translucent backlit hair edges` 改为 `soft backlit hair edges`。",
+      "remaining_uncertainties": "左侧少女服装是否严格为 kimono 不判定；群像中远处人物面部/眼睛细节不足，不描述眼部。"
+    },
+    {
+      "index": 11,
+      "filename": "p04_151809312_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p04_151809312_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。暖色逆光与柔光、头发细束高光、柔亮肤色与腮红、发亮分层眼睛、针织围巾纹理与蕾丝细节均可见；无未确认材质断言。",
+      "content_accuracy": "准确。棕色长发、猫耳、红眼、白色褶边裙、红色装饰、手持红色针织围巾、河滨公园与秋叶均可观察。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见红眼、双手举起粗针织围巾、白色荷叶边裙与秋叶河滨背景。",
+      "suggested_content_line": "yslx_style, 1girl, solo, brown hair, cat ears, red eyes, white frilled dress, red accents, holding red knit scarf, riverside park, autumn leaves",
+      "suggested_style_line": "semi-realistic anime rendering, warm sunset backlight with soft bloom, glossy hair strands, luminous skin with soft blush, glowing layered eyes, detailed knit scarf texture and lace details",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, brown hair, cat ears, red eyes, white frilled dress, red accents, holding red knit scarf, riverside park, autumn leaves",
+        "style_line": "semi-realistic anime rendering, warm sunset backlight with soft bloom, glossy hair strands, luminous skin with soft blush, glowing layered eyes, detailed knit scarf texture and lace details",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "针织围巾只说可见纹理，不鉴定纤维。"
+    },
+    {
+      "index": 12,
+      "filename": "p04_151891635_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p04_151891635_by_永世离香.png",
+      "status": "PASS_WITH_NOTES",
+      "style_accuracy": "基本准确。阴天冷散射光、低饱和蓝灰调、被风吹动的细发丝、浅色平滑皮肤、蓬松外套纹理和细线可见；`translucent scarf sheen` 的透明性证据不够明确，建议可选改为 `soft scarf sheen`。",
+      "content_accuracy": "准确。白色长发、尖耳、侧脸、奶油色蓬松外套、灰色蕾丝上衣、浅蓝围巾、倚靠栏杆、海面与阴天均可见。",
+      "phrases_to_modify": "可选：`translucent scarf sheen` → `soft scarf sheen`；无强制内容修改。",
+      "modification_reason": "围巾有柔和反光和褶皱，但无法从图像确认面料半透明；改为柔和光泽更可观察。",
+      "visible_evidence": "原图侧脸可见，浅蓝围巾呈柔和高光，背景为灰蓝海面与阴天。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long white hair, pointed ears, profile, cream fluffy coat, grey lace top, pale blue scarf, leaning on railing, sea, overcast sky",
+      "suggested_style_line": "semi-realistic anime illustration, soft overcast cool light and muted blue-grey palette, fine windblown hair strands, pale smooth skin, soft fluffy texture, translucent scarf sheen with delicate thin lines",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long white hair, pointed ears, profile, cream fluffy coat, grey lace top, pale blue scarf, leaning on railing, sea, overcast sky",
+        "style_line": "semi-realistic anime illustration, soft overcast cool light and muted blue-grey palette, fine windblown hair strands, pale smooth skin, soft fluffy texture, translucent scarf sheen with delicate thin lines",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "可将 `translucent scarf sheen` 改为 `soft scarf sheen`。",
+      "remaining_uncertainties": "围巾/外套具体材质不鉴定；眼睛闭合/半闭，不评价眼部细节。"
+    },
+    {
+      "index": 13,
+      "filename": "p04_152158438_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p04_152158438_by_永世离香.png",
+      "status": "NEEDS_REVISION",
+      "style_accuracy": "准确。柔和漫射日光、细发丝柔和浅金/紫调高光、浅亮肤、粉彩渐变、厚针织与蓬松玩偶质感均有依据；风格行无需强制修改。",
+      "content_accuracy": "主要玩偶描述错误/不完整。原图抱持的大型白色玩偶具有单根螺旋角和紫色鬃毛（独角兽外观），其胸前/手边还有小型白色玩偶；`holding plush rabbit` 未准确描述主体。",
+      "phrases_to_modify": "`holding plush rabbit` → `holding a white unicorn plush and a small white plush`。",
+      "modification_reason": "原图裁剪中大型玩偶的单角与紫色鬃毛明确可见，不是普通兔子玩偶；小白色玩偶种类不够清楚，因此使用通用 `small white plush`。",
+      "visible_evidence": "裁剪 `e3_crop_13_toy.png` 及原图 `p04_152158438_by_永世离香.png`：大型白色玩偶有单角、紫色鬃毛与白色身体；其胸前另见小型白色玩偶。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long purple hair, light blue coat, cream knit scarf, white tights, sitting on bench, holding a white unicorn plush and a small white plush, seaside promenade, autumn leaves",
+      "suggested_style_line": "semi-realistic anime painting, soft diffuse daylight, fine hair strands with gentle highlights, pale luminous skin, painterly pastel shading, chunky knit and plush-like texture",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long purple hair, light blue coat, cream knit scarf, white tights, sitting on bench, holding a white unicorn plush and a small white plush, seaside promenade, autumn leaves",
+        "style_line": "semi-realistic anime painting, soft diffuse daylight, fine hair strands with gentle highlights, pale luminous skin, painterly pastel shading, chunky knit and plush-like texture",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "小型白色玩偶的具体种类不完全清晰；使用 `small white plush` 避免再次误认。"
+    },
+    {
+      "index": 14,
+      "filename": "p05_151854809_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p05_151854809_by_永世离香.png",
+      "status": "NEEDS_REVISION",
+      "style_accuracy": "基本准确。柔和冷调冬季感、短绿发柔软边缘、浅色皮肤与淡腮红、哑光外套/蕾丝纹理、低对比融合与细线均有依据；风格行无需强制修改。",
+      "content_accuracy": "人物与服饰描述清楚，但 `holding scarf` 未指明人物归属。原图男子手在女子颈侧抓握深红围巾，女子双手放在男子外套/胸前；多人属性描述需要明确。",
+      "phrases_to_modify": "`holding scarf` → `man holding a dark red scarf around the girl's neck`。",
+      "modification_reason": "原图显示男子一只手位于女子颈侧握住/整理围巾，女子的手伏在男子外套前；当前短语无法确定谁持围巾，不符合多人属性清晰要求。",
+      "visible_evidence": "原图及裁剪 `e3_content_review_key_crops.png` 的 #14 区域：男子手在女子颈侧围巾处，女子手指位于男子深色外套前方。",
+      "suggested_content_line": "yslx_style, 1girl, 1boy, short green-haired cat-eared girl in dark navy coat and lace blouse, man in dark coat and peaked cap, man holding a dark red scarf around the girl's neck, waterfront promenade, winter",
+      "suggested_style_line": "semi-realistic anime illustration, muted overcast winter light, short hair with soft layered edges, pale skin with subtle blush, matte fabric and lace texture, low-contrast painterly blending with fine linework",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, 1boy, short green-haired cat-eared girl in dark navy coat and lace blouse, man in dark coat and peaked cap, man holding a dark red scarf around the girl's neck, waterfront promenade, winter",
+        "style_line": "semi-realistic anime illustration, muted overcast winter light, short hair with soft layered edges, pale skin with subtle blush, matte fabric and lace texture, low-contrast painterly blending with fine linework",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "男子面部/眼部细节有限，不写眼睛；围巾具体纤维不鉴定；`winter` 是无雪环境的冷季语境概括，可在后续版本改为冷天气描述。"
+    },
+    {
+      "index": 15,
+      "filename": "p05_152158438_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p05_152158438_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。暖金秋日逆光、头发细束高光、浅亮皮肤、发光分层黄眼、粗针织与衣褶及柔和暖光晕均可见；无未确认材质断言。",
+      "content_accuracy": "准确。棕色长发、兔耳、黄眼、红色宽袖外套、奶油色针织围巾、深色百褶裙、黑色裤袜、蹲姿、手持银杏叶、海滨步道与秋日均可观察。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见黄眼、兔耳、红色宽袖外衣与粗针织围巾，手持黄色银杏叶，蹲在秋叶步道上。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long brown hair, rabbit ears, yellow eyes, red coat, cream knit scarf, dark pleated skirt, black tights, crouching, holding ginkgo leaf, seaside promenade, autumn",
+      "suggested_style_line": "semi-realistic anime painting, golden autumn backlight, glossy hair strands, luminous pale skin, glowing layered eyes, chunky knit and fabric folds with soft warm bloom",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long brown hair, rabbit ears, yellow eyes, red coat, cream knit scarf, dark pleated skirt, black tights, crouching, holding ginkgo leaf, seaside promenade, autumn",
+        "style_line": "semi-realistic anime painting, golden autumn backlight, glossy hair strands, luminous pale skin, glowing layered eyes, chunky knit and fabric folds with soft warm bloom",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "红色外衣的具体服饰品类/纤维不鉴定；保持概括描述。"
+    },
+    {
+      "index": 16,
+      "filename": "p06_151809312_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p06_151809312_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。暖台灯与冷雨窗对比、细发丝高光、柔亮肤质（`porcelain-like` 为修辞而非材质鉴定）、带闪光的分层眼睛、柔和布料与散景可见。",
+      "content_accuracy": "准确。红发、猫耳、红眼、白色衬衫、蓝色背带裙、白色杯子、坐在桌前、窗、雨与室内均可观察。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见红发猫耳、双手捧杯、雨窗与台灯；蓝色背带裙和白色衬衫清楚。",
+      "suggested_content_line": "yslx_style, 1girl, solo, red hair, cat ears, red eyes, white blouse, blue apron dress, holding white mug, sitting at desk, window, rain, indoor",
+      "suggested_style_line": "semi-realistic anime painting, warm lamp light against cool rainy window, glossy hair with fine strands, luminous porcelain-like skin, bright layered eyes with sparkle, soft fabric texture and gentle bokeh",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, red hair, cat ears, red eyes, white blouse, blue apron dress, holding white mug, sitting at desk, window, rain, indoor",
+        "style_line": "semi-realistic anime painting, warm lamp light against cool rainy window, glossy hair with fine strands, luminous porcelain-like skin, bright layered eyes with sparkle, soft fabric texture and gentle bokeh",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "杯子/桌面等具体材质不鉴定；`porcelain-like` 仅为可见肤质比喻。"
+    },
+    {
+      "index": 17,
+      "filename": "p06_151891635_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p06_151891635_by_永世离香.png",
+      "status": "NEEDS_REVISION",
+      "style_accuracy": "准确。叶隙暖阳、头发透亮高光、浅亮肤、可见分层眼睛、针织纹理与背景虚化均有依据；风格行无需强制修改。",
+      "content_accuracy": "姿态不准确。原图人物侧身倚在野餐垫上，以一只手臂支撑/向前伸，呈斜倚/半卧姿态，并非普通坐姿；其余绿发、黄眼、针织上衣、绿裙、篮子、露台、白栏杆、葡萄藤与海景均可观察。",
+      "phrases_to_modify": "`sitting on picnic blanket` → `reclining on picnic blanket`。",
+      "modification_reason": "原图躯干倾斜、腿部收拢并依靠野餐垫，身体由手臂支撑，`sitting` 不能准确概括该姿势。",
+      "visible_evidence": "原图及裁剪 `e3_content_review_key_crops.png` 的 #17 区域：人物侧靠、手臂撑地、腿部弯折在垫上。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long green hair, yellow eyes, cream knit sweater, green skirt, reclining on picnic blanket, picnic basket, terrace, white balustrade, grapevine canopy, sea",
+      "suggested_style_line": "semi-realistic anime rendering, dappled warm sunlight through leaves, translucent hair highlights, luminous skin, soft layered eyes, detailed knit texture with airy bokeh",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long green hair, yellow eyes, cream knit sweater, green skirt, reclining on picnic blanket, picnic basket, terrace, white balustrade, grapevine canopy, sea",
+        "style_line": "semi-realistic anime rendering, dappled warm sunlight through leaves, translucent hair highlights, luminous skin, soft layered eyes, detailed knit texture with airy bokeh",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "精确姿态（侧卧/俯卧/半倚）不完全唯一；使用 `reclining` 概括可见姿态。"
+    },
+    {
+      "index": 18,
+      "filename": "p08_151809312_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p08_151809312_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。高调浅粉花色光、透亮发光发缘、柔亮浅肤与腮红、层叠蕾丝/薄纱、细轮廓和柔和散景均可见；无不可确认材质断言。",
+      "content_accuracy": "准确。白色长发、白色兽耳、白色露肩裙、蕾丝头纱、白色蕾丝手套、樱花均可观察；未声称闭眼/眼色的细节。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见白色兽耳、露肩白裙、蕾丝头纱和手套，背景为浅粉樱花；眼睛闭合/不明显，内容未写眼色。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long white hair, white animal ears, white off-shoulder dress, lace veil, white lace gloves, cherry blossoms",
+      "suggested_style_line": "semi-realistic anime illustration, high-key pale pink blossom light, glowing translucent hair edges, luminous porcelain-like skin with soft blush, layered lace and sheer veil detail, delicate thin contours with airy bokeh",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long white hair, white animal ears, white off-shoulder dress, lace veil, white lace gloves, cherry blossoms",
+        "style_line": "semi-realistic anime illustration, high-key pale pink blossom light, glowing translucent hair edges, luminous porcelain-like skin with soft blush, layered lace and sheer veil detail, delicate thin contours with airy bokeh",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "眼睛状态不作为风格事实；具体纱/蕾丝纤维不鉴定。"
+    },
+    {
+      "index": 19,
+      "filename": "p08_151854809_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p08_151854809_by_永世离香.png",
+      "status": "PASS",
+      "style_accuracy": "准确。低照度暖酒吧光与冷暮色窗、红发亮面高光、浅亮肤、发光分层红眼、亮面衣褶和蕾丝纹理均可见；无特定材质断言。",
+      "content_accuracy": "准确。红色长发、红眼、尖耳、暗红晚礼服、黑色蕾丝袖、黑色连裤袜、坐在吧凳、手持酒杯、酒吧内部、窗与黄昏均可观察。",
+      "phrases_to_modify": "无强制修改。",
+      "modification_reason": "无需修改。",
+      "visible_evidence": "原图可见红发尖耳、手持酒杯、酒吧暖灯与窗外暮色；礼服有亮面褶皱和黑色蕾丝袖。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long red hair, red eyes, pointed ears, dark red evening dress, black lace sleeves, black pantyhose, sitting on bar stool, holding wine glass, bar interior, window, dusk",
+      "suggested_style_line": "semi-realistic anime painting, low-key warm bar lighting with cool dusk window, glossy hair with bright speculars, luminous pale skin, glowing layered eyes, glossy fabric folds and lace texture",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long red hair, red eyes, pointed ears, dark red evening dress, black lace sleeves, black pantyhose, sitting on bar stool, holding wine glass, bar interior, window, dusk",
+        "style_line": "semi-realistic anime painting, low-key warm bar lighting with cool dusk window, glossy hair with bright speculars, luminous pale skin, glowing layered eyes, glossy fabric folds and lace texture",
+        "style_phrase_count": 6
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "礼服/蕾丝的具体纤维不鉴定；暗部细节有限。"
+    },
+    {
+      "index": 20,
+      "filename": "p10_151891635_by_永世离香.png",
+      "source_image_path": "D:\\Pixiv 画师「永世离香」（ID：30533471）\\p10_151891635_by_永世离香.png",
+      "status": "NEEDS_REVISION",
+      "style_accuracy": "风格行整体基本准确：金色逆光秋叶、光柱与琥珀粉调、发光发丝、柔亮肤色与腮红、高光与蕾丝可见；但 `bright layered eyes` 按双眼高光描述不适用于单眼眨眼的画面，需删除。",
+      "content_accuracy": "`purple eyes` 复数不准确：原图一眼闭起/眨眼，另一只紫色眼可见；`peace sign`、相机、服装和秋日步道等其余内容可观察。",
+      "phrases_to_modify": "内容行 `purple eyes` → `one visible purple eye, winking`；风格行删除 `bright layered eyes`。",
+      "modification_reason": "原图人物一侧眼闭起，另一侧眼可见紫色虹膜；删除双眼高光短语后风格行余 5 个短语，符合 4–6 规范。",
+      "visible_evidence": "原图及裁剪 `e3_content_review_key_crops.png` 的 #20 区域：一眼闭合、一眼紫色可见，手指比 V 手势、另一手拿相机。",
+      "suggested_content_line": "yslx_style, 1girl, solo, long pink hair, one visible purple eye, winking, beige jacket, lace trim, black top, burgundy pleated skirt, black thigh-high stockings, holding camera, peace sign, autumn walkway, trees",
+      "suggested_style_line": "semi-realistic anime rendering, golden backlit autumn canopy with painterly light shafts and amber-pink palette, glowing hair with fine windblown strands, luminous skin with warm blush, glossy highlight accents and lace texture",
+      "suggested_final_caption": {
+        "content_line": "yslx_style, 1girl, solo, long pink hair, one visible purple eye, winking, beige jacket, lace trim, black top, burgundy pleated skirt, black thigh-high stockings, holding camera, peace sign, autumn walkway, trees",
+        "style_line": "semi-realistic anime rendering, golden backlit autumn canopy with painterly light shafts and amber-pink palette, glowing hair with fine windblown strands, luminous skin with warm blush, glossy highlight accents and lace texture",
+        "style_phrase_count": 5
+      },
+      "optional_suggestion": "",
+      "remaining_uncertainties": "闭起眼的细节不评价；`winking` 描述可见动作，不推断眼部不可见部分。"
+    }
+  ],
+  "checks": {
+    "style_lines_4_to_6": true,
+    "yslx_style_once": true,
+    "content_and_style_lines_nonempty": true,
+    "all_histories_checked_against_original_images": true
+  },
+  "protection": {
+    "original_images_modified": false,
+    "original_captions_modified": false,
+    "v1_modified": false,
+    "bucket_v1_modified": false,
+    "revised_json_modified": false,
+    "project_source_modified": false,
+    "training_or_inference_executed": false,
+    "git_operations_performed": false
+  }
+}
