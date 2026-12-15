@@ -1,0 +1,2385 @@
+{
+  "rubric": "0-5 subjective fidelity to target style reference set; based on full 512x512 images and 3x3 proportional contact sheets; not statistically inferred",
+  "n_images": 27,
+  "correction": {
+    "task": "CAH-AILS-STYLE-E2-SCORE-CORRECTION-001",
+    "original_score_files": [
+      "scores/e2-scores.csv",
+      "scores/e2-scores.json",
+      "scores/e2-score-summary.json"
+    ],
+    "corrected_score_files": [
+      "scores/e2-scores-corrected.csv",
+      "scores/e2-scores-corrected.json",
+      "scores/e2-score-summary-corrected.json"
+    ],
+    "exclusion_rule": "Only eyes_score and skin_score of S3_A_s20261227, S3_B_s20261227, S3_C_s20261227 are N/A after read-only visual verification; N/A is never treated as 0 or included in denominators; pair differences only use scenes/seeds where both groups have numeric scores for the dimension.",
+    "revised_records": [
+      {
+        "run_id": "S3_A_s20261227",
+        "scene_token": "S3",
+        "group": "A",
+        "seed": 20261227,
+        "eyes": {
+          "before": 0,
+          "after": "N/A"
+        },
+        "skin": {
+          "before": 0,
+          "after": "N/A"
+        },
+        "image_sha256": "8580060C711BBA93846DA483350301AD0632D9C2CCF482BE46B19CD86CDA4DD9"
+      },
+      {
+        "run_id": "S3_B_s20261227",
+        "scene_token": "S3",
+        "group": "B",
+        "seed": 20261227,
+        "eyes": {
+          "before": 0,
+          "after": "N/A"
+        },
+        "skin": {
+          "before": 0,
+          "after": "N/A"
+        },
+        "image_sha256": "96275DC13A54F11654CBA174844D0813D58D971F3F8DDB8B0B1F5DA08C0DC110"
+      },
+      {
+        "run_id": "S3_C_s20261227",
+        "scene_token": "S3",
+        "group": "C",
+        "seed": 20261227,
+        "eyes": {
+          "before": 0,
+          "after": "N/A"
+        },
+        "skin": {
+          "before": 0,
+          "after": "N/A"
+        },
+        "image_sha256": "CD79723807252D7E1BFDEBBAE758F0CB236896E9703350FC3A239DB3C8C4E4A7"
+      }
+    ],
+    "excluded_run_ids_by_dimension": {
+      "eyes": [
+        "S3_A_s20261227",
+        "S3_B_s20261227",
+        "S3_C_s20261227"
+      ],
+      "skin": [
+        "S3_A_s20261227",
+        "S3_B_s20261227",
+        "S3_C_s20261227"
+      ]
+    },
+    "sample_counts": {
+      "before": {
+        "eyes": 27,
+        "skin": 27,
+        "other_dimensions": 27,
+        "overall": 27
+      },
+      "after": {
+        "eyes": 24,
+        "skin": 24,
+        "other_dimensions": 27,
+        "overall": 27
+      }
+    }
+  },
+  "by_group": {
+    "A": {
+      "overall": {
+        "n": 9,
+        "mean": 1.2222,
+        "median": 1,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 8,
+          "mean": 1.125,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "skin": {
+          "n": 8,
+          "mean": 1.5,
+          "median": 1.5,
+          "min": 1,
+          "max": 2
+        },
+        "lighting": {
+          "n": 9,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 9,
+          "mean": 1.2222,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.5556,
+        "eyes": 1.125,
+        "skin": 1.5,
+        "lighting": 1.6667,
+        "color": 1.3333,
+        "lines": 1.5556,
+        "material": 1.5556,
+        "overall": 1.2222
+      }
+    },
+    "B": {
+      "overall": {
+        "n": 9,
+        "mean": 1.2222,
+        "median": 1,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 8,
+          "mean": 1.125,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "skin": {
+          "n": 8,
+          "mean": 1.5,
+          "median": 1.5,
+          "min": 1,
+          "max": 2
+        },
+        "lighting": {
+          "n": 9,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 9,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 9,
+          "mean": 1.2222,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.5556,
+        "eyes": 1.125,
+        "skin": 1.5,
+        "lighting": 1.6667,
+        "color": 1.3333,
+        "lines": 1.5556,
+        "material": 1.6667,
+        "overall": 1.2222
+      }
+    },
+    "C": {
+      "overall": {
+        "n": 9,
+        "mean": 1.7778,
+        "median": 2,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 8,
+          "mean": 1.75,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "skin": {
+          "n": 8,
+          "mean": 1.625,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "lighting": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 9,
+          "mean": 2.0,
+          "median": 2,
+          "min": 1,
+          "max": 3
+        },
+        "lines": {
+          "n": 9,
+          "mean": 1.7778,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 9,
+          "mean": 1.2222,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 9,
+          "mean": 1.7778,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.3333,
+        "eyes": 1.75,
+        "skin": 1.625,
+        "lighting": 1.3333,
+        "color": 2.0,
+        "lines": 1.7778,
+        "material": 1.2222,
+        "overall": 1.7778
+      }
+    }
+  },
+  "by_scene_group": {
+    "S1_silver_A": {
+      "overall": {
+        "n": 3,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "skin": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "material": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "dimension_means": {
+        "hair": 2.0,
+        "eyes": 1.0,
+        "skin": 2.0,
+        "lighting": 2.0,
+        "color": 1.0,
+        "lines": 1.0,
+        "material": 2.0,
+        "overall": 1.0
+      }
+    },
+    "S1_silver_B": {
+      "overall": {
+        "n": 3,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "skin": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "material": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "dimension_means": {
+        "hair": 2.0,
+        "eyes": 1.0,
+        "skin": 2.0,
+        "lighting": 2.0,
+        "color": 1.0,
+        "lines": 1.0,
+        "material": 2.0,
+        "overall": 1.0
+      }
+    },
+    "S1_silver_C": {
+      "overall": {
+        "n": 3,
+        "mean": 2.0,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "skin": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.3333,
+        "eyes": 2.0,
+        "skin": 2.0,
+        "lighting": 1.3333,
+        "color": 2.0,
+        "lines": 1.3333,
+        "material": 1.3333,
+        "overall": 2.0
+      }
+    },
+    "S2_green_A": {
+      "overall": {
+        "n": 3,
+        "mean": 1.6667,
+        "median": 2,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "skin": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.6667,
+        "eyes": 1.3333,
+        "skin": 1.3333,
+        "lighting": 1.6667,
+        "color": 1.6667,
+        "lines": 2.0,
+        "material": 1.6667,
+        "overall": 1.6667
+      }
+    },
+    "S2_green_B": {
+      "overall": {
+        "n": 3,
+        "mean": 1.6667,
+        "median": 2,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "skin": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.6667,
+        "eyes": 1.3333,
+        "skin": 1.3333,
+        "lighting": 1.6667,
+        "color": 1.6667,
+        "lines": 2.0,
+        "material": 1.6667,
+        "overall": 1.6667
+      }
+    },
+    "S2_green_C": {
+      "overall": {
+        "n": 3,
+        "mean": 2.0,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "skin": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "color": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "overall": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.6667,
+        "eyes": 2.0,
+        "skin": 1.6667,
+        "lighting": 1.0,
+        "color": 2.0,
+        "lines": 2.0,
+        "material": 1.0,
+        "overall": 2.0
+      }
+    },
+    "S3_purple_A": {
+      "overall": {
+        "n": 3,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 2,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "skin": {
+          "n": 2,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "dimension_means": {
+        "hair": 1.0,
+        "eyes": 1.0,
+        "skin": 1.0,
+        "lighting": 1.3333,
+        "color": 1.3333,
+        "lines": 1.6667,
+        "material": 1.0,
+        "overall": 1.0
+      }
+    },
+    "S3_purple_B": {
+      "overall": {
+        "n": 3,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 2,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "skin": {
+          "n": 2,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "dimension_means": {
+        "hair": 1.0,
+        "eyes": 1.0,
+        "skin": 1.0,
+        "lighting": 1.3333,
+        "color": 1.3333,
+        "lines": 1.6667,
+        "material": 1.3333,
+        "overall": 1.0
+      }
+    },
+    "S3_purple_C": {
+      "overall": {
+        "n": 3,
+        "mean": 1.3333,
+        "median": 1,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 2,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "skin": {
+          "n": 2,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 1,
+          "max": 3
+        },
+        "lines": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.0,
+        "eyes": 1.0,
+        "skin": 1.0,
+        "lighting": 1.6667,
+        "color": 2.0,
+        "lines": 2.0,
+        "material": 1.3333,
+        "overall": 1.3333
+      }
+    }
+  },
+  "pairs": {
+    "C-B": {
+      "overall": {
+        "n": 9,
+        "mean": 0.5556,
+        "median": 1,
+        "min": 0,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": -0.2222,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 8,
+          "mean": 0.625,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "skin": {
+          "n": 8,
+          "mean": 0.125,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "lighting": {
+          "n": 9,
+          "mean": -0.3333,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "color": {
+          "n": 9,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "lines": {
+          "n": 9,
+          "mean": 0.2222,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "material": {
+          "n": 9,
+          "mean": -0.4444,
+          "median": 0,
+          "min": -1,
+          "max": 0
+        },
+        "overall": {
+          "n": 9,
+          "mean": 0.5556,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "C-A": {
+      "overall": {
+        "n": 9,
+        "mean": 0.5556,
+        "median": 1,
+        "min": 0,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": -0.2222,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 8,
+          "mean": 0.625,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "skin": {
+          "n": 8,
+          "mean": 0.125,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "lighting": {
+          "n": 9,
+          "mean": -0.3333,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "color": {
+          "n": 9,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "lines": {
+          "n": 9,
+          "mean": 0.2222,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "material": {
+          "n": 9,
+          "mean": -0.3333,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "overall": {
+          "n": 9,
+          "mean": 0.5556,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "B-A": {
+      "overall": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "eyes": {
+          "n": 8,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "skin": {
+          "n": 8,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "lighting": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "color": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "lines": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "material": {
+          "n": 9,
+          "mean": 0.1111,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "overall": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "dimension_means_by_group": {
+    "A": {
+      "hair": 1.5556,
+      "eyes": 1.125,
+      "skin": 1.5,
+      "lighting": 1.6667,
+      "color": 1.3333,
+      "lines": 1.5556,
+      "material": 1.5556,
+      "overall": 1.2222
+    },
+    "B": {
+      "hair": 1.5556,
+      "eyes": 1.125,
+      "skin": 1.5,
+      "lighting": 1.6667,
+      "color": 1.3333,
+      "lines": 1.5556,
+      "material": 1.6667,
+      "overall": 1.2222
+    },
+    "C": {
+      "hair": 1.3333,
+      "eyes": 1.75,
+      "skin": 1.625,
+      "lighting": 1.3333,
+      "color": 2.0,
+      "lines": 1.7778,
+      "material": 1.2222,
+      "overall": 1.7778
+    }
+  },
+  "before_by_group": {
+    "A": {
+      "overall": {
+        "n": 9,
+        "mean": 1.2222,
+        "median": 1,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 9,
+          "mean": 1.0,
+          "median": 1,
+          "min": 0,
+          "max": 2
+        },
+        "skin": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 0,
+          "max": 2
+        },
+        "lighting": {
+          "n": 9,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 9,
+          "mean": 1.2222,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.5556,
+        "eyes": 1.0,
+        "skin": 1.3333,
+        "lighting": 1.6667,
+        "color": 1.3333,
+        "lines": 1.5556,
+        "material": 1.5556,
+        "overall": 1.2222
+      }
+    },
+    "B": {
+      "overall": {
+        "n": 9,
+        "mean": 1.2222,
+        "median": 1,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 9,
+          "mean": 1.0,
+          "median": 1,
+          "min": 0,
+          "max": 2
+        },
+        "skin": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 0,
+          "max": 2
+        },
+        "lighting": {
+          "n": 9,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 9,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 9,
+          "mean": 1.2222,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.5556,
+        "eyes": 1.0,
+        "skin": 1.3333,
+        "lighting": 1.6667,
+        "color": 1.3333,
+        "lines": 1.5556,
+        "material": 1.6667,
+        "overall": 1.2222
+      }
+    },
+    "C": {
+      "overall": {
+        "n": 9,
+        "mean": 1.7778,
+        "median": 2,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 9,
+          "mean": 1.5556,
+          "median": 2,
+          "min": 0,
+          "max": 2
+        },
+        "skin": {
+          "n": 9,
+          "mean": 1.4444,
+          "median": 2,
+          "min": 0,
+          "max": 2
+        },
+        "lighting": {
+          "n": 9,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 9,
+          "mean": 2.0,
+          "median": 2,
+          "min": 1,
+          "max": 3
+        },
+        "lines": {
+          "n": 9,
+          "mean": 1.7778,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 9,
+          "mean": 1.2222,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 9,
+          "mean": 1.7778,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.3333,
+        "eyes": 1.5556,
+        "skin": 1.4444,
+        "lighting": 1.3333,
+        "color": 2.0,
+        "lines": 1.7778,
+        "material": 1.2222,
+        "overall": 1.7778
+      }
+    }
+  },
+  "before_by_scene_group": {
+    "S1_silver_A": {
+      "overall": {
+        "n": 3,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "skin": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "material": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "dimension_means": {
+        "hair": 2.0,
+        "eyes": 1.0,
+        "skin": 2.0,
+        "lighting": 2.0,
+        "color": 1.0,
+        "lines": 1.0,
+        "material": 2.0,
+        "overall": 1.0
+      }
+    },
+    "S1_silver_B": {
+      "overall": {
+        "n": 3,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "skin": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "material": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "dimension_means": {
+        "hair": 2.0,
+        "eyes": 1.0,
+        "skin": 2.0,
+        "lighting": 2.0,
+        "color": 1.0,
+        "lines": 1.0,
+        "material": 2.0,
+        "overall": 1.0
+      }
+    },
+    "S1_silver_C": {
+      "overall": {
+        "n": 3,
+        "mean": 2.0,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "skin": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.3333,
+        "eyes": 2.0,
+        "skin": 2.0,
+        "lighting": 1.3333,
+        "color": 2.0,
+        "lines": 1.3333,
+        "material": 1.3333,
+        "overall": 2.0
+      }
+    },
+    "S2_green_A": {
+      "overall": {
+        "n": 3,
+        "mean": 1.6667,
+        "median": 2,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "skin": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.6667,
+        "eyes": 1.3333,
+        "skin": 1.3333,
+        "lighting": 1.6667,
+        "color": 1.6667,
+        "lines": 2.0,
+        "material": 1.6667,
+        "overall": 1.6667
+      }
+    },
+    "S2_green_B": {
+      "overall": {
+        "n": 3,
+        "mean": 1.6667,
+        "median": 2,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "skin": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.6667,
+        "eyes": 1.3333,
+        "skin": 1.3333,
+        "lighting": 1.6667,
+        "color": 1.6667,
+        "lines": 2.0,
+        "material": 1.6667,
+        "overall": 1.6667
+      }
+    },
+    "S2_green_C": {
+      "overall": {
+        "n": 3,
+        "mean": 2.0,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "skin": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "color": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "overall": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.6667,
+        "eyes": 2.0,
+        "skin": 1.6667,
+        "lighting": 1.0,
+        "color": 2.0,
+        "lines": 2.0,
+        "material": 1.0,
+        "overall": 2.0
+      }
+    },
+    "S3_purple_A": {
+      "overall": {
+        "n": 3,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "skin": {
+          "n": 3,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "dimension_means": {
+        "hair": 1.0,
+        "eyes": 0.6667,
+        "skin": 0.6667,
+        "lighting": 1.3333,
+        "color": 1.3333,
+        "lines": 1.6667,
+        "material": 1.0,
+        "overall": 1.0
+      }
+    },
+    "S3_purple_B": {
+      "overall": {
+        "n": 3,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "skin": {
+          "n": 3,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "lines": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "dimension_means": {
+        "hair": 1.0,
+        "eyes": 0.6667,
+        "skin": 0.6667,
+        "lighting": 1.3333,
+        "color": 1.3333,
+        "lines": 1.6667,
+        "material": 1.3333,
+        "overall": 1.0
+      }
+    },
+    "S3_purple_C": {
+      "overall": {
+        "n": 3,
+        "mean": 1.3333,
+        "median": 1,
+        "min": 1,
+        "max": 2
+      },
+      "dimensions": {
+        "hair": {
+          "n": 3,
+          "mean": 1.0,
+          "median": 1,
+          "min": 1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 3,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "skin": {
+          "n": 3,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "lighting": {
+          "n": 3,
+          "mean": 1.6667,
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "color": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 1,
+          "max": 3
+        },
+        "lines": {
+          "n": 3,
+          "mean": 2.0,
+          "median": 2,
+          "min": 2,
+          "max": 2
+        },
+        "material": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        },
+        "overall": {
+          "n": 3,
+          "mean": 1.3333,
+          "median": 1,
+          "min": 1,
+          "max": 2
+        }
+      },
+      "dimension_means": {
+        "hair": 1.0,
+        "eyes": 0.6667,
+        "skin": 0.6667,
+        "lighting": 1.6667,
+        "color": 2.0,
+        "lines": 2.0,
+        "material": 1.3333,
+        "overall": 1.3333
+      }
+    }
+  },
+  "before_pairs": {
+    "C-B": {
+      "overall": {
+        "n": 9,
+        "mean": 0.5556,
+        "median": 1,
+        "min": 0,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": -0.2222,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 9,
+          "mean": 0.5556,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "skin": {
+          "n": 9,
+          "mean": 0.1111,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "lighting": {
+          "n": 9,
+          "mean": -0.3333,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "color": {
+          "n": 9,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "lines": {
+          "n": 9,
+          "mean": 0.2222,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "material": {
+          "n": 9,
+          "mean": -0.4444,
+          "median": 0,
+          "min": -1,
+          "max": 0
+        },
+        "overall": {
+          "n": 9,
+          "mean": 0.5556,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "C-A": {
+      "overall": {
+        "n": 9,
+        "mean": 0.5556,
+        "median": 1,
+        "min": 0,
+        "max": 1
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": -0.2222,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "eyes": {
+          "n": 9,
+          "mean": 0.5556,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "skin": {
+          "n": 9,
+          "mean": 0.1111,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "lighting": {
+          "n": 9,
+          "mean": -0.3333,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "color": {
+          "n": 9,
+          "mean": 0.6667,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        },
+        "lines": {
+          "n": 9,
+          "mean": 0.2222,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "material": {
+          "n": 9,
+          "mean": -0.3333,
+          "median": 0,
+          "min": -1,
+          "max": 1
+        },
+        "overall": {
+          "n": 9,
+          "mean": 0.5556,
+          "median": 1,
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "B-A": {
+      "overall": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "dimensions": {
+        "hair": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "eyes": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "skin": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "lighting": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "color": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "lines": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "material": {
+          "n": 9,
+          "mean": 0.1111,
+          "median": 0,
+          "min": 0,
+          "max": 1
+        },
+        "overall": {
+          "n": 9,
+          "mean": 0.0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  }
+}
