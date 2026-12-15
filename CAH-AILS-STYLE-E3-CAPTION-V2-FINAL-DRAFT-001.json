@@ -279,7 +279,7 @@
       "content_changes": "内容行未改动；保留已绑定到女孩/男士的内容短语，不补写男士不可见眼部颜色。",
       "style_changes": "删除 soft layered eyes（多人画面中未对所有人的眼睛建立可靠证据）；将 wool 改为 fabric；合并低对比融合与细线；压缩至6短语。",
       "diff_summary": "旧8短语→新6短语；移除多人眼部细节和羊毛材质断言；保留阴天低饱和、短发柔边、柔肤、哑光织纹/蕾丝和细线。",
-      "remaining_uncertainties": "男子面部/眼部细节有限，不写眼睛；围巾具体纤维不鉴定；`winter` 是无雪环境的冷季语境概括，可在后续版本改为冷天气描述。",
+      "remaining_uncertainties": "男子面部细节有限，不写眼睛；围巾具体纤维不鉴定。",
       "input_content_line": "yslx_style, 1girl, 1boy, short green-haired cat-eared girl in dark navy coat and lace blouse, man in dark coat and peaked cap, holding scarf, waterfront promenade, winter",
       "input_style_line": "semi-realistic anime illustration, muted overcast winter light, short hair with soft layered edges, pale skin with subtle blush, matte fabric and lace texture, low-contrast painterly blending with fine linework",
       "suggested_content_line": "yslx_style, 1girl, 1boy, short green-haired cat-eared girl in dark navy coat and lace blouse, man in dark coat and peaked cap, man holding a dark red scarf around the girl's neck, waterfront promenade, winter",
